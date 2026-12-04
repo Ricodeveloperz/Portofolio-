@@ -400,7 +400,7 @@
                     </button>
                 </div>
 
-                <!-- Social & Direct Gmail Links -->
+                <!-- Social, WhatsApp & Direct Gmail Links -->
                 <div class="pt-3 flex flex-wrap items-center justify-center gap-5 text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm">
                     <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
                         <i class="fa-brands fa-github text-base"></i>
@@ -409,6 +409,10 @@
                     <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
                         <i class="fa-brands fa-linkedin text-base"></i>
                         <span>LinkedIn</span>
+                    </a>
+                    <a id="link-whatsapp-home" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5" title="Hubungi via WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>WhatsApp</span>
                     </a>
                     <button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
                         <i class="fa-regular fa-envelope text-base"></i>
@@ -612,15 +616,16 @@
         <section id="tab-kontak" class="tab-panel w-full">
             <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Info Kontak & Tombol Gmail -->
+                    <!-- Info Kontak, Tombol Gmail & WhatsApp -->
                     <div class="lg:col-span-6 space-y-4">
                         <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Hubungi Saya</p>
                         <h2 class="text-2xl font-bold tracking-tight">Mari Terhubung &amp; Diskusi</h2>
                         <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                            Saya terbuka untuk kesempatan kerja posisi <strong class="text-zinc-900 dark:text-white">Junior Programmer</strong>, magang, maupun proyek kolaborasi. Silakan hubungi saya langsung melalui Gmail.
+                            Saya terbuka untuk kesempatan kerja posisi <strong class="text-zinc-900 dark:text-white">Junior Programmer</strong>, magang, maupun proyek kolaborasi. Silakan hubungi saya langsung melalui Gmail atau WhatsApp.
                         </p>
 
                         <div class="pt-1 space-y-3">
+                            <!-- Kartu Gmail -->
                             <div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
                                 <div class="flex items-center gap-3 overflow-hidden">
                                     <i class="fa-regular fa-envelope text-zinc-500"></i>
@@ -636,7 +641,24 @@
                                 </div>
                             </div>
 
-                            <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
+                            <!-- Kartu WhatsApp -->
+                            <div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
+                                <div class="flex items-center gap-3 overflow-hidden">
+                                    <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+                                    <span id="contact-wa-display" class="text-xs sm:text-sm font-mono truncate" data-bind="whatsappText">+62 851-9964-6063</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a id="contact-wa-link" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                                        <span>Chat WA</span>
+                                    </a>
+                                    <button onclick="copyWhatsApp(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+                                        Salin
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3 text-xs font-mono text-zinc-500 pt-1">
                                 <i class="fa-solid fa-location-dot"></i>
                                 <span data-bind="locationText">Jawa Tengah, Indonesia (Bersedia WFO / Remote)</span>
                             </div>
@@ -791,6 +813,8 @@
                 <div class="flex flex-wrap gap-4 text-xs text-zinc-600 mt-2">
                     <span id="cv-email">ricodeveloperz@gmail.com</span>
                     <span>•</span>
+                    <span id="cv-whatsapp">+62 851-9964-6063</span>
+                    <span>•</span>
                     <span id="cv-location">Jawa Tengah, Indonesia</span>
                 </div>
             </div>
@@ -829,6 +853,8 @@
         // 1. KONFIGURASI PENGGUNA (GANTI SESUAI DATA ASLI ANDA)
         const USER_CONFIG = {
             gmailAddress: 'ricodeveloperz@gmail.com',
+            whatsappNumber: '+62 851-9964-6063',
+            whatsappUrl: 'https://wa.me/6285199646063',
             cvFilePath: 'CV-Rico-Nur-Rohman.pdf',
             githubUrl: 'https://github.com/Ricodeveloperz',
             linkedinUrl: 'https://linkedin.com'
@@ -839,6 +865,7 @@
             brandName: 'ㅡ Portofolio',
             roleTitle: 'Junior Web & Software Developer',
             emailText: USER_CONFIG.gmailAddress,
+            whatsappText: USER_CONFIG.whatsappNumber,
             locationText: 'Jawa Tengah, Indonesia (Bersedia WFO / Remote)'
         };
 
@@ -918,7 +945,7 @@
             tentang: 'Rico siap belajar & berkembang cepat 🚀',
             keahlian: 'HTML, JS, PHP, Node.js & MySQL 💻',
             proyek: 'Ini beberapa karya aplikasi Rico 📂',
-            kontak: 'Yuk terhubung lewat Gmail! ✉️'
+            kontak: 'Yuk terhubung lewat Gmail atau WhatsApp! 💬'
         };
 
         function switchTab(tabName) {
@@ -1112,7 +1139,7 @@
             });
         }
 
-        // 8. DIRECT GMAIL INTEGRATION & COPY EMAIL
+        // 8. DIRECT GMAIL, WHATSAPP & COPY HELPERS
         function openGmailCompose(subject = 'Peluang Kerja / Wawancara - Portofolio Rico Nur Rohman', body = 'Halo Rico,\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,') {
             const targetEmail = currentProfile.emailText || USER_CONFIG.gmailAddress;
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1125,6 +1152,14 @@
             const email = currentProfile.emailText || USER_CONFIG.gmailAddress;
             navigator.clipboard.writeText(email).then(() => {
                 showToast(`Email "${email}" disalin!`);
+            });
+        }
+
+        function copyWhatsApp(e) {
+            if (e) e.preventDefault();
+            const waNumber = currentProfile.whatsappText || USER_CONFIG.whatsappNumber;
+            navigator.clipboard.writeText(waNumber).then(() => {
+                showToast(`Nomor WhatsApp "${waNumber}" disalin!`);
             });
         }
 
@@ -1156,6 +1191,7 @@
             document.getElementById('cv-name').textContent = currentProfile.fullName;
             document.getElementById('cv-role').textContent = currentProfile.roleTitle;
             document.getElementById('cv-email').textContent = currentProfile.emailText;
+            document.getElementById('cv-whatsapp').textContent = currentProfile.whatsappText;
             document.getElementById('cv-location').textContent = currentProfile.locationText;
 
             const wrapper = document.getElementById('cv-export-container');
@@ -1219,8 +1255,13 @@
         window.onload = function () {
             const gh = document.getElementById('link-github');
             const li = document.getElementById('link-linkedin');
+            const waHome = document.getElementById('link-whatsapp-home');
+            const waContact = document.getElementById('contact-wa-link');
+
             if (gh && USER_CONFIG.githubUrl) gh.href = USER_CONFIG.githubUrl;
             if (li && USER_CONFIG.linkedinUrl) li.href = USER_CONFIG.linkedinUrl;
+            if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
+            if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
 
             applyProfileData();
             runPreloader();
@@ -1228,4 +1269,4 @@
         };
     </script>
 </body>
-                                                                                                                                                             </html>
+</html>
