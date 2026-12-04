@@ -325,8 +325,14 @@
                 </button>
             </nav>
 
-            <!-- Right Actions (Theme Toggle) -->
+            <!-- Right Actions (Realtime WIB Clock & Theme Toggle) -->
             <div class="flex items-center gap-2 shrink-0">
+                <div id="wib-clock-box" title="Waktu Indonesia Barat (WIB)" class="h-9 px-2.5 sm:px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-zinc-700 dark:text-zinc-300 shadow-sm select-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="wib-clock-time" class="tabular-nums font-semibold">--:--:--</span>
+                    <span class="text-[10px] font-bold text-zinc-400 dark:text-zinc-500">WIB</span>
+                </div>
+
                 <button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
                     <i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
                 </button>
@@ -361,7 +367,7 @@
     <!-- =================================================================
          MAIN CONTENT AREA (TABBED SECTIONS — NO LONG SCROLLING)
          ================================================================= -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-32 flex items-center">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-36 flex items-center">
 
         <!-- 1. TAB BERANDA -->
         <section id="tab-beranda" class="tab-panel active w-full">
@@ -693,16 +699,16 @@
     </main>
 
     <!-- =================================================================
-         INTERACTIVE MOVING CHIBI COMPANION (BOTTOM STAGE)
+         INTERACTIVE MOVING CHIBI COMPANION (BOTTOM STAGE — EXPANDED BOX)
          ================================================================= -->
-    <div id="chibi-stage" class="fixed bottom-0 left-0 right-0 h-28 pointer-events-none z-30 overflow-hidden">
+    <div id="chibi-stage" class="fixed bottom-0 left-0 right-0 h-52 pointer-events-none z-30 overflow-visible">
         <!-- Subtle Ground Line -->
         <div class="absolute bottom-2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-800 to-transparent"></div>
 
         <!-- Walker Wrapper -->
         <div id="chibi-walker" onclick="interactWithChibi()" title="Klik karakter atau gunakan tombol panah & spasi!" class="pointer-events-auto cursor-pointer select-none" style="position: absolute; bottom: 4px; left: 80px; width: 76px; height: 92px;">
-            <!-- Speech Bubble -->
-            <div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-[11px] font-medium shadow-md">
+            <!-- Speech Bubble (Diperjelas dan aman dari terpotong) -->
+            <div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian border border-zinc-700/40 dark:border-zinc-200 text-xs font-medium shadow-lg">
                 Halo! Selamat datang 👋
             </div>
 
@@ -869,7 +875,24 @@
             locationText: 'Jawa Tengah, Indonesia (Bersedia WFO / Remote)'
         };
 
-        // 2. UPGRADED ELEGANT PRELOADER ENGINE
+        // 2. REALTIME WIB CLOCK ENGINE (Asia/Jakarta)
+        function updateWIBClock() {
+            const clockEl = document.getElementById('wib-clock-time');
+            if (!clockEl) return;
+
+            const now = new Date();
+            const formatter = new Intl.DateTimeFormat('en-GB', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+
+            clockEl.textContent = formatter.format(now);
+        }
+
+        // 3. UPGRADED ELEGANT PRELOADER ENGINE
         let loaderCompleted = false;
         let loaderInterval = null;
 
@@ -939,7 +962,7 @@
             }, 55);
         }
 
-        // 3. TAB NAVIGATION CONTROLLER
+        // 4. TAB NAVIGATION CONTROLLER
         const tabQuotes = {
             beranda: 'Selamat datang di portofolio Rico! 👋',
             tentang: 'Rico siap belajar & berkembang cepat 🚀',
@@ -981,7 +1004,7 @@
             }
         }
 
-        // 4. DARK / LIGHT THEME TOGGLE
+        // 5. DARK / LIGHT THEME TOGGLE
         function toggleTheme() {
             const html = document.documentElement;
             const icon = document.getElementById('theme-icon');
@@ -993,7 +1016,7 @@
             showWalkerQuote(isDark ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
         }
 
-        // 5. TOAST NOTIFICATION HELPER
+        // 6. TOAST NOTIFICATION HELPER
         let toastTimeout = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -1008,9 +1031,9 @@
             }, 2800);
         }
 
-        // 6. CHIBI COMPANION MOVEMENT & INTERACTION
+        // 7. CHIBI COMPANION MOVEMENT & INTERACTION
         const walkerState = {
-            x: 70,
+            x: 80,
             y: 0,
             vy: 0,
             dir: 1,
@@ -1044,8 +1067,9 @@
         function nudgeWalker(direction) {
             walkerState.dir = direction;
             walkerState.x += direction * 28;
-            const maxX = Math.max(80, window.innerWidth - 110);
-            walkerState.x = Math.max(16, Math.min(maxX, walkerState.x));
+            const minX = 56;
+            const maxX = Math.max(120, window.innerWidth - 140);
+            walkerState.x = Math.max(minX, Math.min(maxX, walkerState.x));
             walkerState.pauseTimer = 50;
         }
 
@@ -1088,7 +1112,8 @@
             const svgEl = document.getElementById('chibi-svg');
 
             if (walkerEl && flipEl && svgEl) {
-                const maxX = Math.max(80, window.innerWidth - 110);
+                const minX = 56;
+                const maxX = Math.max(120, window.innerWidth - 140);
 
                 // Horizontal auto-patrol
                 if (walkerState.autoWalk && walkerState.pauseTimer <= 0) {
@@ -1097,8 +1122,8 @@
                         walkerState.x = maxX;
                         walkerState.dir = -1;
                         walkerState.pauseTimer = 70;
-                    } else if (walkerState.x <= 18) {
-                        walkerState.x = 18;
+                    } else if (walkerState.x <= minX) {
+                        walkerState.x = minX;
                         walkerState.dir = 1;
                         walkerState.pauseTimer = 70;
                     }
@@ -1129,7 +1154,7 @@
             requestAnimationFrame(animateWalker);
         }
 
-        // 7. APPLY PROFILE DATA
+        // 8. APPLY PROFILE DATA
         function applyProfileData() {
             document.querySelectorAll('[data-bind]').forEach(el => {
                 const key = el.getAttribute('data-bind');
@@ -1139,7 +1164,7 @@
             });
         }
 
-        // 8. DIRECT GMAIL, WHATSAPP & COPY HELPERS
+        // 9. DIRECT GMAIL, WHATSAPP & COPY HELPERS
         function openGmailCompose(subject = 'Peluang Kerja / Wawancara - Portofolio Rico Nur Rohman', body = 'Halo Rico,\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,') {
             const targetEmail = currentProfile.emailText || USER_CONFIG.gmailAddress;
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1175,7 +1200,7 @@
             walkerJump();
         }
 
-        // 9. DOWNLOAD CV (CUSTOM PDF FILE OR AUTO-GENERATED PDF FALLBACK)
+        // 10. DOWNLOAD CV (CUSTOM PDF FILE OR AUTO-GENERATED PDF FALLBACK)
         function triggerDirectFileDownload(fileUrl, downloadName) {
             const link = document.createElement('a');
             link.href = fileUrl;
@@ -1262,6 +1287,9 @@
             if (li && USER_CONFIG.linkedinUrl) li.href = USER_CONFIG.linkedinUrl;
             if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
             if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
+
+            updateWIBClock();
+            setInterval(updateWIBClock, 1000);
 
             applyProfileData();
             runPreloader();
