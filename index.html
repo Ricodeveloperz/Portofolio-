@@ -132,6 +132,29 @@
         }
 
         /* =========================================
+           MONITORING PULSE BARS
+           ========================================= */
+        @keyframes barPulse {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .monitor-wave span {
+            display: inline-block;
+            width: 3px;
+            height: 12px;
+            border-radius: 9999px;
+            background-color: #10b981;
+            transform-origin: bottom;
+            animation: barPulse 1.2s ease-in-out infinite;
+        }
+
+        .monitor-wave span:nth-child(2) { animation-delay: 0.2s; }
+        .monitor-wave span:nth-child(3) { animation-delay: 0.4s; }
+        .monitor-wave span:nth-child(4) { animation-delay: 0.15s; }
+        .monitor-wave span:nth-child(5) { animation-delay: 0.35s; }
+
+        /* =========================================
            TAB PANEL TRANSITION
            ========================================= */
         .tab-panel {
@@ -365,65 +388,210 @@
     </header>
 
     <!-- =================================================================
-         MAIN CONTENT AREA (TABBED SECTIONS — NO LONG SCROLLING)
+         MAIN CONTENT AREA (TABBED SECTIONS)
          ================================================================= -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-36 flex items-center">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-48 flex items-center">
 
-        <!-- 1. TAB BERANDA -->
+        <!-- 1. TAB BERANDA (HERO + STATISTIK + MONITORING) -->
         <section id="tab-beranda" class="tab-panel active w-full">
-            <div class="max-w-2xl mx-auto text-center space-y-6">
-                <!-- Availability Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-charcoal/90 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="text-xs font-mono text-zinc-600 dark:text-zinc-300">Siap Bekerja • Junior Programmer</span>
-                </div>
+            <div class="max-w-4xl mx-auto space-y-6">
+                <!-- Hero Header -->
+                <div class="max-w-2xl mx-auto text-center space-y-4">
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-charcoal/90 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-xs font-mono text-zinc-600 dark:text-zinc-300">Siap Bekerja • Junior Programmer</span>
+                    </div>
 
-                <!-- Hero Heading -->
-                <div class="space-y-3">
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                        Halo, Saya <span class="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-8" data-bind="fullName">Rico Nur Rohman</span>.
-                    </h1>
-                    <p class="text-base sm:text-lg font-mono text-zinc-500 dark:text-zinc-400" data-bind="roleTitle">
-                        Junior Web &amp; Software Developer
+                    <!-- Hero Heading -->
+                    <div class="space-y-2">
+                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                            Halo, Saya <span class="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-8" data-bind="fullName">Rico Nur Rohman</span>.
+                        </h1>
+                        <p class="text-sm sm:text-base font-mono text-zinc-500 dark:text-zinc-400" data-bind="roleTitle">
+                            Junior Web &amp; Software Developer
+                        </p>
+                    </div>
+
+                    <!-- Concise Summary -->
+                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
+                        Programmer pemula yang antusias membangun aplikasi web yang bersih, responsif, dan fungsional. Terbiasa menulis kode terstruktur dan siap berkontribusi dalam tim pengembangan perangkat lunak.
                     </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="downloadCV()" class="px-5 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-xs sm:text-sm shadow-lg shadow-zinc-900/10 dark:shadow-white/5 hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down text-xs"></i>
+                            <span>Download CV</span>
+                        </button>
+
+                        <button onclick="switchTab('proyek')" class="px-5 py-2.5 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+                            <span>Lihat Proyek</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Social, WhatsApp & Direct Gmail Links -->
+                    <div class="pt-1 flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-zinc-500 dark:text-zinc-400 text-xs">
+                        <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
+                            <i class="fa-brands fa-github text-sm"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
+                            <i class="fa-brands fa-linkedin text-sm"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a id="link-whatsapp-home" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5" title="Hubungi via WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
+                            <i class="fa-regular fa-envelope text-sm"></i>
+                            <span data-bind="emailText">ricodeveloperz@gmail.com</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Concise Summary -->
-                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
-                    Programmer pemula yang antusias membangun aplikasi web yang bersih, responsif, dan fungsional. Terbiasa menulis kode terstruktur dan siap berkontribusi dalam tim pengembangan perangkat lunak.
-                </p>
+                <!-- STATISTIK RINGKAS DEVELOPER -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-mono text-zinc-500">Proyek Utama</p>
+                            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="3" data-stat-suffix="+">3+</p>
+                            <p class="text-[10px] text-zinc-400 mt-0.5">Full-Stack &amp; API</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </span>
+                    </div>
 
-                <!-- Primary Action Buttons (Single Download CV Button) -->
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="downloadCV()" class="px-6 py-3 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-sm shadow-lg shadow-zinc-900/10 dark:shadow-white/5 hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2.5">
-                        <i class="fa-solid fa-file-arrow-down text-xs"></i>
-                        <span>Download CV</span>
-                    </button>
+                    <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-mono text-zinc-500">Tech Stack</p>
+                            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="12" data-stat-suffix="+">12+</p>
+                            <p class="text-[10px] text-zinc-400 mt-0.5">Bahasa &amp; Tools</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </span>
+                    </div>
 
-                    <button onclick="switchTab('proyek')" class="px-6 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite font-semibold text-sm transition-all flex items-center gap-2">
-                        <span>Lihat Proyek</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
+                    <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-mono text-zinc-500">Total Commit</p>
+                            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="250" data-stat-suffix="+">250+</p>
+                            <p class="text-[10px] text-zinc-400 mt-0.5">Latihan &amp; Git</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+                            <i class="fa-solid fa-code-commit"></i>
+                        </span>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] font-mono text-zinc-500">Kesiapan Kerja</p>
+                            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums text-emerald-600 dark:text-emerald-400" data-stat-target="100" data-stat-suffix="%">100%</p>
+                            <p class="text-[10px] text-zinc-400 mt-0.5">WFO / Remote</p>
+                        </div>
+                        <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                    </div>
                 </div>
 
-                <!-- Social, WhatsApp & Direct Gmail Links -->
-                <div class="pt-3 flex flex-wrap items-center justify-center gap-5 text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm">
-                    <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-                        <i class="fa-brands fa-github text-base"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-                        <i class="fa-brands fa-linkedin text-base"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a id="link-whatsapp-home" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5" title="Hubungi via WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>WhatsApp</span>
-                    </a>
-                    <button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
-                        <i class="fa-regular fa-envelope text-base"></i>
-                        <span data-bind="emailText">ricodeveloperz@gmail.com</span>
-                    </button>
+                <!-- LIVE SYSTEM & PORTFOLIO MONITORING PANEL -->
+                <div class="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-charcoal/95 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-4">
+                    <!-- Top Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200/70 dark:border-zinc-800">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-obsidian flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-xs font-bold uppercase tracking-wider">System &amp; Portfolio Monitoring</h2>
+                                <p class="text-[10px] font-mono text-zinc-500">Realtime Telemetry &amp; Availability Status</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <div class="monitor-wave flex items-end gap-0.5 h-3" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                ALL SYSTEMS ONLINE
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Telemetry Grid -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <!-- Render FPS -->
+                        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                                <span>Render Frame</span>
+                                <i class="fa-solid fa-gauge-high text-[10px]"></i>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm sm:text-base font-mono font-bold tabular-nums"><span id="monitor-fps">60</span> FPS</span>
+                                <span id="monitor-fps-label" class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Optimal</span>
+                            </div>
+                            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                                <div id="monitor-fps-bar" class="h-full w-full bg-emerald-500 rounded-full transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Session Uptime -->
+                        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                                <span>Session Uptime</span>
+                                <i class="fa-regular fa-clock text-[10px]"></i>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="monitor-uptime" class="text-sm sm:text-base font-mono font-bold tabular-nums">00m 00s</span>
+                                <span class="text-[10px] font-mono text-zinc-400">Live</span>
+                            </div>
+                            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                                <div class="h-full w-4/5 bg-zinc-800 dark:bg-zinc-300 rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Load Latency -->
+                        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                                <span>UI Latency</span>
+                                <i class="fa-solid fa-signal text-[10px]"></i>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span id="monitor-latency" class="text-sm sm:text-base font-mono font-bold tabular-nums">12 ms</span>
+                                <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Low Ping</span>
+                            </div>
+                            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                                <div class="h-full w-11/12 bg-emerald-500 rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Gateway Status -->
+                        <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                                <span>Saluran Kontak</span>
+                                <i class="fa-solid fa-satellite-dish text-[10px]"></i>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm sm:text-base font-mono font-bold">WA &amp; Gmail</span>
+                                <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Aktif</span>
+                            </div>
+                            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+                                <div class="h-full w-full bg-emerald-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Console Telemetry Footer -->
+                    <div class="px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-obsidian/80 border border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+                        <span id="monitor-log" class="truncate">&gt; [MONITOR] Sistem aktif • Viewport siap • Zona waktu: WIB (UTC+7)</span>
+                        <span class="shrink-0 text-[10px] text-zinc-400 hidden sm:inline">v2.4-live</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -707,7 +875,7 @@
 
         <!-- Walker Wrapper -->
         <div id="chibi-walker" onclick="interactWithChibi()" title="Klik karakter atau gunakan tombol panah & spasi!" class="pointer-events-auto cursor-pointer select-none" style="position: absolute; bottom: 4px; left: 80px; width: 76px; height: 92px;">
-            <!-- Speech Bubble (Diperjelas dan aman dari terpotong) -->
+            <!-- Speech Bubble -->
             <div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian border border-zinc-700/40 dark:border-zinc-200 text-xs font-medium shadow-lg">
                 Halo! Selamat datang 👋
             </div>
@@ -875,21 +1043,65 @@
             locationText: 'Jawa Tengah, Indonesia (Bersedia WFO / Remote)'
         };
 
-        // 2. REALTIME WIB CLOCK ENGINE (Asia/Jakarta)
-        function updateWIBClock() {
+        // 2. REALTIME WIB CLOCK & SESSION MONITORING ENGINE
+        const sessionStartTime = Date.now();
+
+        function updateWIBClockAndSession() {
             const clockEl = document.getElementById('wib-clock-time');
-            if (!clockEl) return;
-
             const now = new Date();
-            const formatter = new Intl.DateTimeFormat('en-GB', {
-                timeZone: 'Asia/Jakarta',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: false
-            });
 
-            clockEl.textContent = formatter.format(now);
+            if (clockEl) {
+                const formatter = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                });
+                clockEl.textContent = formatter.format(now);
+            }
+
+            // Update Session Uptime di panel Monitoring Beranda
+            const uptimeEl = document.getElementById('monitor-uptime');
+            if (uptimeEl) {
+                const elapsedSec = Math.floor((Date.now() - sessionStartTime) / 1000);
+                const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+                const secs = String(elapsedSec % 60).padStart(2, '0');
+                uptimeEl.textContent = `${mins}m ${secs}s`;
+            }
+
+            // Simulasi fluktuasi ping UI yang ringan & realistis
+            const latencyEl = document.getElementById('monitor-latency');
+            if (latencyEl) {
+                const ping = Math.floor(Math.random() * 6) + 10; // 10 - 15 ms
+                latencyEl.textContent = `${ping} ms`;
+            }
+        }
+
+        function updateMonitorTelemetryLog(activeTab = 'beranda') {
+            const logEl = document.getElementById('monitor-log');
+            if (!logEl) return;
+            const isDark = document.documentElement.classList.contains('dark');
+            const modeLabel = isDark ? 'Dark' : 'Light';
+            const viewport = `${window.innerWidth}x${window.innerHeight}`;
+            logEl.textContent = `> [MONITOR] Tab: ${activeTab.toUpperCase()} • Viewport: ${viewport} • Tema: ${modeLabel} • WIB Active`;
+        }
+
+        function animateStatsCounters() {
+            document.querySelectorAll('[data-stat-target]').forEach(el => {
+                const target = parseInt(el.getAttribute('data-stat-target'), 10);
+                const suffix = el.getAttribute('data-stat-suffix') || '';
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 24));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = `${current}${suffix}`;
+                }, 30);
+            });
         }
 
         // 3. UPGRADED ELEGANT PRELOADER ENGINE
@@ -917,7 +1129,7 @@
                 if (progress < 28) {
                     statusText.textContent = '> Initializing workspace...';
                 } else if (progress < 62) {
-                    statusText.textContent = '> Loading projects & UI modules...';
+                    statusText.textContent = '> Loading projects & telemetry...';
                 } else if (progress < 92) {
                     statusText.textContent = '> Preparing chibi companion...';
                 } else {
@@ -943,6 +1155,7 @@
                     preloader.classList.add('preloader-exit');
                     setTimeout(() => {
                         preloader.style.display = 'none';
+                        animateStatsCounters();
                         showWalkerQuote('Halo! Klik tab di atas ya ✨');
                     }, 800);
                 }
@@ -964,14 +1177,17 @@
 
         // 4. TAB NAVIGATION CONTROLLER
         const tabQuotes = {
-            beranda: 'Selamat datang di portofolio Rico! 👋',
+            beranda: 'Statistik & monitoring sistem aktif 📊',
             tentang: 'Rico siap belajar & berkembang cepat 🚀',
             keahlian: 'HTML, JS, PHP, Node.js & MySQL 💻',
             proyek: 'Ini beberapa karya aplikasi Rico 📂',
             kontak: 'Yuk terhubung lewat Gmail atau WhatsApp! 💬'
         };
 
+        let currentActiveTab = 'beranda';
+
         function switchTab(tabName) {
+            currentActiveTab = tabName;
             document.querySelectorAll('.tab-panel').forEach(panel => {
                 panel.classList.remove('active');
             });
@@ -999,6 +1215,8 @@
                 }
             });
 
+            updateMonitorTelemetryLog(tabName);
+
             if (tabQuotes[tabName]) {
                 showWalkerQuote(tabQuotes[tabName]);
             }
@@ -1013,6 +1231,7 @@
             if (icon) {
                 icon.className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
             }
+            updateMonitorTelemetryLog(currentActiveTab);
             showWalkerQuote(isDark ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
         }
 
@@ -1031,7 +1250,7 @@
             }, 2800);
         }
 
-        // 7. CHIBI COMPANION MOVEMENT & INTERACTION
+        // 7. CHIBI COMPANION MOVEMENT & REALTIME FPS MONITOR
         const walkerState = {
             x: 80,
             y: 0,
@@ -1106,7 +1325,31 @@
             }
         });
 
-        function animateWalker() {
+        window.addEventListener('resize', () => {
+            updateMonitorTelemetryLog(currentActiveTab);
+        });
+
+        // FPS Tracking Variables
+        let fpsFrameCount = 0;
+        let fpsLastTime = performance.now();
+
+        function animateWalker(now = performance.now()) {
+            // Hitung Realtime FPS setiap 600ms untuk panel Monitoring
+            fpsFrameCount++;
+            if (now - fpsLastTime >= 600) {
+                const fps = Math.min(60, Math.round((fpsFrameCount * 1000) / (now - fpsLastTime)));
+                const fpsEl = document.getElementById('monitor-fps');
+                const fpsBarEl = document.getElementById('monitor-fps-bar');
+                const fpsLabelEl = document.getElementById('monitor-fps-label');
+
+                if (fpsEl) fpsEl.textContent = fps;
+                if (fpsBarEl) fpsBarEl.style.width = `${Math.min(100, Math.round((fps / 60) * 100))}%`;
+                if (fpsLabelEl) fpsLabelEl.textContent = fps >= 50 ? 'Optimal' : 'Stabil';
+
+                fpsFrameCount = 0;
+                fpsLastTime = now;
+            }
+
             const walkerEl = document.getElementById('chibi-walker');
             const flipEl = document.getElementById('chibi-flip');
             const svgEl = document.getElementById('chibi-svg');
@@ -1288,12 +1531,13 @@
             if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
             if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
 
-            updateWIBClock();
-            setInterval(updateWIBClock, 1000);
+            updateWIBClockAndSession();
+            setInterval(updateWIBClockAndSession, 1000);
+            updateMonitorTelemetryLog('beranda');
 
             applyProfileData();
             runPreloader();
-            animateWalker();
+            requestAnimationFrame(animateWalker);
         };
     </script>
 </body>
