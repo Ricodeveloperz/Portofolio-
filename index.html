@@ -675,26 +675,37 @@ MAIN CONTENT AREA (TABBED SECTIONS)
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Project 1 -->
-        <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+        <!-- Project 1: Sistem Inventaris & Kasir (Terhubung ke inventarisbeta.vercel.app) -->
+        <article class="group p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-all">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+              <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm group-hover:scale-105 transition-transform">
                 <i class="fa-solid fa-boxes-stacked"></i>
               </span>
-              <span class="text-[11px] font-mono text-zinc-400">Full-Stack</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Live Demo
+              </span>
             </div>
-            <h3 class="font-bold text-base">Sistem Inventaris &amp; Kasir</h3>
+            <h3 class="font-bold text-base">
+              <a id="project-inventaris-title-link" href="https://inventarisbeta.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="onOpenProjectDemo('Sistem Inventaris & Kasir')" class="hover:underline underline-offset-4">
+                Sistem Inventaris &amp; Kasir
+              </a>
+            </h3>
             <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
               Aplikasi manajemen stok barang masuk/keluar, pencatatan transaksi penjualan, serta laporan stok otomatis berbasis web.
             </p>
           </div>
           <div class="space-y-3 pt-2">
             <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">PHP</span>
-              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">MySQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Web App</span>
               <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Tailwind</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Vercel</span>
             </div>
+            <a id="project-inventaris-link" href="https://inventarisbeta.vercel.app/" target="_blank" rel="noopener noreferrer" onclick="onOpenProjectDemo('Sistem Inventaris & Kasir')" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm">
+              <span>Buka Website Aplikasi</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
           </div>
         </article>
         
@@ -1107,7 +1118,8 @@ const USER_CONFIG = {
   whatsappUrl: 'https://wa.me/6285199646063',
   cvFilePath: 'CV-Rico-Nur-Rohman.pdf',
   githubUrl: 'https://github.com/Ricodeveloperz',
-  instagramUrl: 'https://instagram.com/koko_krunchye'
+  instagramUrl: 'https://instagram.com/koko_krunchye',
+  inventarisProjectUrl: 'https://inventarisbeta.vercel.app/'
 };
 
 let currentProfile = {
@@ -1253,7 +1265,7 @@ const tabQuotes = {
   beranda: 'Statistik & monitoring sistem aktif 📊',
   tentang: 'Rico siap belajar & berkembang cepat 🚀',
   keahlian: 'Keahlian QC Triplek & Web Dev 💻',
-  proyek: 'Ini beberapa karya aplikasi Rico 📂',
+  proyek: 'Klik "Buka Website Aplikasi" untuk coba demo langsung! 🚀',
   kontak: 'Yuk terhubung lewat Gmail atau WhatsApp! 💬'
 };
 
@@ -1292,6 +1304,12 @@ function switchTab(tabName) {
   if (tabQuotes[tabName]) {
     showWalkerQuote(tabQuotes[tabName]);
   }
+}
+
+function onOpenProjectDemo(projectTitle) {
+  walkerJump();
+  showToast(`Membuka demo ${projectTitle}...`);
+  showWalkerQuote(`Membuka demo ${projectTitle} 🌐`);
 }
 
 // 5. DARK / LIGHT THEME TOGGLE
@@ -1366,7 +1384,7 @@ function nudgeWalker(direction) {
 
 const chibiQuotesList = [
   'Semangat ngoding hari ini! 💻',
-  'Jangan lupa cek tab Proyek ya!',
+  'Coba demo Sistem Inventaris & Kasir di tab Proyek!',
   'Klik Lihat CV Resmi untuk cek CV asli 📄',
   'Siap berkontribusi di tim Anda! 🚀'
 ];
@@ -1631,11 +1649,15 @@ window.onload = function () {
   const ig = document.getElementById('link-instagram');
   const waHome = document.getElementById('link-whatsapp-home');
   const waContact = document.getElementById('contact-wa-link');
+  const invProjectBtn = document.getElementById('project-inventaris-link');
+  const invProjectTitle = document.getElementById('project-inventaris-title-link');
   
   if (gh && USER_CONFIG.githubUrl) gh.href = USER_CONFIG.githubUrl;
   if (ig && USER_CONFIG.instagramUrl) ig.href = USER_CONFIG.instagramUrl;
   if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
   if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
+  if (invProjectBtn && USER_CONFIG.inventarisProjectUrl) invProjectBtn.href = USER_CONFIG.inventarisProjectUrl;
+  if (invProjectTitle && USER_CONFIG.inventarisProjectUrl) invProjectTitle.href = USER_CONFIG.inventarisProjectUrl;
   
   updateWIBClockAndSession();
   setInterval(updateWIBClockAndSession, 1000);
@@ -1647,4 +1669,4 @@ window.onload = function () {
 };
 </script>
 </body>
-  </html>
+</html>
