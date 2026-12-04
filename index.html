@@ -1,56 +1,4 @@
-<!DOCTYPE html>
-<html lang="id" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rico Nur Rohman — Junior Programmer Portfolio</title>
-
-    <!-- Dynamic SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.2' stroke-width='2'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='32'%3ER%3C/text%3E%3C/svg%3E">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        obsidian: '#09090b',
-                        charcoal: '#121215',
-                        graphite: '#1c1c21',
-                        alabaster: '#fafafa',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- HTML2PDF Fallback Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            overflow-x: hidden;
-            transition: background-color 0.35s ease, color 0.35s ease;
-        }
-
+<!-- ... existing code ... -->
         /* =========================================
            UPGRADED ELEGANT PRELOADER STYLES
            ========================================= */
@@ -58,13 +6,17 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: radial-gradient(circle at 50% 42%, #18181f 0%, #09090b 65%, #050507 100%);
+            background: radial-gradient(circle at 50% 42%, #f4f4f5 0%, #fafafa 65%, #e4e4e7 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
+            transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease, background 0.35s ease;
             overflow: hidden;
+        }
+
+        html.dark #preloader {
+            background: radial-gradient(circle at 50% 42%, #18181f 0%, #09090b 65%, #050507 100%);
         }
 
         #preloader.preloader-exit {
@@ -77,12 +29,18 @@
             position: absolute;
             inset: 0;
             background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+                linear-gradient(to right, rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(24, 24, 27, 0.05) 1px, transparent 1px);
             background-size: 44px 44px;
             mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
             -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
             pointer-events: none;
+        }
+
+        html.dark .loader-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
         }
 
         .loader-ambient-orb {
@@ -90,10 +48,14 @@
             width: 340px;
             height: 340px;
             border-radius: 9999px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(24, 24, 27, 0.08) 0%, rgba(24, 24, 27, 0) 70%);
             filter: blur(24px);
             animation: orbPulse 3s ease-in-out infinite;
             pointer-events: none;
+        }
+
+        html.dark .loader-ambient-orb {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
         }
 
         @keyframes orbPulse {
@@ -123,7 +85,7 @@
             left: -100%;
             width: 60%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent);
             animation: shimmerSlide 1.4s infinite;
         }
 
@@ -134,107 +96,7 @@
         /* =========================================
            TAB PANEL TRANSITION
            ========================================= */
-        .tab-panel {
-            display: none;
-            animation: panelFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .tab-panel.active {
-            display: block;
-        }
-
-        @keyframes panelFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* =========================================
-           CHIBI CHARACTER ANIMATIONS
-           ========================================= */
-        @keyframes chibiIdle {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-2.5px); }
-        }
-
-        @keyframes chibiWalk {
-            0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-            50% { transform: translateY(-4px) rotate(1.5deg); }
-        }
-
-        @keyframes legSwingLeft {
-            0%, 100% { transform: rotate(-18deg); }
-            50% { transform: rotate(18deg); }
-        }
-
-        @keyframes legSwingRight {
-            0%, 100% { transform: rotate(18deg); }
-            50% { transform: rotate(-18deg); }
-        }
-
-        @keyframes armSwingLeft {
-            0%, 100% { transform: rotate(14deg); }
-            50% { transform: rotate(-14deg); }
-        }
-
-        @keyframes armSwingRight {
-            0%, 100% { transform: rotate(-14deg); }
-            50% { transform: rotate(14deg); }
-        }
-
-        .chibi-body-idle {
-            animation: chibiIdle 2.2s ease-in-out infinite;
-            transform-origin: center bottom;
-        }
-
-        .chibi-body-walk {
-            animation: chibiWalk 0.42s ease-in-out infinite;
-            transform-origin: center bottom;
-        }
-
-        .chibi-walking .leg-left {
-            animation: legSwingLeft 0.42s ease-in-out infinite;
-            transform-origin: 43px 76px;
-        }
-
-        .chibi-walking .leg-right {
-            animation: legSwingRight 0.42s ease-in-out infinite;
-            transform-origin: 57px 76px;
-        }
-
-        .chibi-walking .arm-left {
-            animation: armSwingLeft 0.42s ease-in-out infinite;
-            transform-origin: 34px 55px;
-        }
-
-        .chibi-walking .arm-right {
-            animation: armSwingRight 0.42s ease-in-out infinite;
-            transform-origin: 66px 55px;
-        }
-
-        /* Eye Blink */
-        .chibi-eye {
-            transform-origin: center;
-            transition: transform 0.08s ease;
-        }
-        .chibi-blink .chibi-eye {
-            transform: scaleY(0.08);
-        }
-
-        /* Subtle Background Grid */
-        .bg-subtle-grid {
-            background-image: radial-gradient(rgba(120, 120, 130, 0.14) 1px, transparent 1px);
-            background-size: 26px 26px;
-        }
-    </style>
-</head>
-<body class="bg-alabaster text-zinc-900 dark:bg-obsidian dark:text-zinc-100 font-sans min-h-screen flex flex-col justify-between bg-subtle-grid selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-obsidian">
-
+<!-- ... existing code ... -->
     <!-- =================================================================
          UPGRADED ELEGANT LOADING SCREEN (PRELOADER)
          ================================================================= -->
@@ -242,22 +104,37 @@
         <div class="loader-grid-bg"></div>
         <div class="loader-ambient-orb"></div>
 
+        <!-- Top Bar on Preloader: Real-Time WIB Clock & Dark/Light Mode Switcher -->
+        <div class="absolute top-4 left-4 right-4 sm:top-6 sm:left-6 sm:right-6 z-20 flex items-center justify-between gap-2 max-w-5xl mx-auto">
+            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md text-xs font-mono text-zinc-700 dark:text-zinc-300 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span id="preloader-clock-time" class="font-semibold tabular-nums">--:--:--</span>
+                <span class="text-[10px] text-zinc-500 dark:text-zinc-400">WIB</span>
+                <span id="preloader-clock-date" class="hidden sm:inline text-[11px] text-zinc-500 dark:text-zinc-400 border-l border-zinc-200 dark:border-zinc-700 pl-2">Memuat tanggal...</span>
+            </div>
+
+            <button onclick="toggleTheme()" type="button" aria-label="Ganti Mode Gelap atau Terang" class="px-3 py-1.5 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 backdrop-blur-md text-xs font-semibold text-zinc-700 dark:text-zinc-200 shadow-sm flex items-center gap-2 transition-colors">
+                <i class="theme-toggle-icon fa-solid fa-sun text-amber-500 dark:text-amber-300 text-xs"></i>
+                <span class="theme-toggle-label">Mode Terang</span>
+            </button>
+        </div>
+
         <div class="relative z-10 flex flex-col items-center px-6 max-w-sm w-full text-center">
             <!-- Animated Orbital Monogram Emblem -->
             <div class="relative w-28 h-28 flex items-center justify-center mb-6">
                 <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
                     <!-- Outer faint dashed track -->
-                    <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6" class="loader-ring-spin" />
+                    <circle cx="60" cy="60" r="54" fill="none" class="stroke-zinc-900/15 dark:stroke-white/10 loader-ring-spin" stroke-width="1.5" stroke-dasharray="4 6" />
                     <!-- Base progress track -->
-                    <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
+                    <circle cx="60" cy="60" r="46" fill="none" class="stroke-zinc-900/15 dark:stroke-white/15" stroke-width="2.5" />
                     <!-- Dynamic progress arc -->
-                    <circle id="loader-ring-progress" cx="60" cy="60" r="46" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+                    <circle id="loader-ring-progress" cx="60" cy="60" r="46" fill="none" class="stroke-zinc-900 dark:stroke-white" stroke-width="2.5" stroke-linecap="round"
                             stroke-dasharray="289.02" stroke-dashoffset="289.02"
-                            style="transition: stroke-dashoffset 0.18s ease-out; filter: drop-shadow(0 0 8px rgba(255,255,255,0.45));" />
+                            style="transition: stroke-dashoffset 0.16s ease-out;" />
                 </svg>
 
                 <!-- Center Monogram Badge -->
-                <div id="loader-emblem" class="absolute w-16 h-16 rounded-2xl bg-zinc-900/90 border border-white/15 shadow-2xl flex items-center justify-center backdrop-blur-md transition-transform duration-300">
+                <div id="loader-emblem" class="absolute w-16 h-16 rounded-2xl bg-zinc-900 dark:bg-zinc-900/95 border border-zinc-800 dark:border-white/15 shadow-2xl flex items-center justify-center backdrop-blur-md transition-transform duration-300">
                     <span class="text-white font-extrabold text-2xl tracking-tighter">R</span>
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 ml-0.5 mb-3 animate-pulse"></span>
                 </div>
@@ -265,28 +142,33 @@
 
             <!-- Brand & Name -->
             <div class="space-y-1 mb-6">
-                <p class="text-[11px] font-mono uppercase tracking-[0.28em] text-zinc-400">Portfolio Environment</p>
-                <h2 class="text-white font-bold text-lg tracking-tight">Rico Nur Rohman</h2>
+                <p class="text-[11px] font-mono uppercase tracking-[0.28em] text-zinc-500 dark:text-zinc-400">Portfolio Environment</p>
+                <h2 class="text-zinc-900 dark:text-white font-bold text-lg tracking-tight">Rico Nur Rohman</h2>
             </div>
 
             <!-- Progress Bar & Percentage -->
             <div class="w-full space-y-2.5">
                 <div class="flex items-center justify-between text-xs font-mono">
-                    <span id="loader-status" class="text-zinc-400 truncate pr-2">&gt; Initializing workspace...</span>
-                    <span id="loader-percent" class="text-white font-semibold tabular-nums">0%</span>
+                    <span id="loader-status" class="text-zinc-500 dark:text-zinc-400 truncate pr-2">&gt; Initializing workspace...</span>
+                    <span id="loader-percent" class="text-zinc-900 dark:text-white font-semibold tabular-nums">0%</span>
                 </div>
 
-                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-[1px]">
-                    <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-zinc-400 via-white to-white rounded-full loader-shimmer transition-all duration-150 ease-out"></div>
+                <div class="w-full h-1.5 bg-zinc-900/10 dark:bg-white/10 rounded-full overflow-hidden p-[1px]">
+                    <div id="loader-bar" class="h-full w-0 bg-zinc-900 dark:bg-white rounded-full loader-shimmer transition-all duration-150 ease-out"></div>
                 </div>
             </div>
 
             <!-- Subtle Skip Button -->
-            <button onclick="finishPreloader()" class="mt-8 text-[11px] font-mono text-zinc-500 hover:text-zinc-200 transition-colors tracking-wider uppercase">
+            <button onclick="finishPreloader()" type="button" class="mt-8 text-[11px] font-mono text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors tracking-wider uppercase">
                 Lewati &rarr;
             </button>
         </div>
     </div>
+
+    <!-- =================================================================
+         RESPONSIVE APP SHELL (SUPPORTS DESKTOP & MOBILE MODES)
+         ================================================================= -->
+    <div id="app-shell" class="min-h-screen flex flex-col justify-between w-full bg-alabaster dark:bg-obsidian bg-subtle-grid transition-all duration-300">
 
     <!-- =================================================================
          CLEAN MINIMALIST SINGLE-ROW NAVIGATION BAR
@@ -302,7 +184,7 @@
             </button>
 
             <!-- Desktop Navigation Tabs -->
-            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-zinc-100/90 dark:bg-charcoal p-1 rounded-2xl border border-zinc-200/70 dark:border-zinc-800">
+            <nav id="desktop-nav" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-zinc-100/90 dark:bg-charcoal p-1 rounded-2xl border border-zinc-200/70 dark:border-zinc-800">
                 <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm">
                     <i class="fa-solid fa-house text-[11px]"></i>
                     <span>Beranda</span>
@@ -325,16 +207,37 @@
                 </button>
             </nav>
 
-            <!-- Right Actions (Theme Toggle) -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
-                    <i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
+            <!-- Right Actions (WIB Real-time Clock, Desktop/Mobile Mode Switcher & Dark/Light Mode Toggle) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Real-Time WIB Clock -->
+                <div id="wib-clock-badge" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white/90 dark:bg-charcoal text-[11px] font-mono text-zinc-700 dark:text-zinc-300 shadow-sm" title="Waktu Indonesia Barat (Asia/Jakarta)">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="wib-clock-time" class="tabular-nums font-semibold">--:--:--</span>
+                    <span class="text-[10px] text-zinc-400">WIB</span>
+                </div>
+
+                <!-- Desktop / Mobile Preview Switcher -->
+                <div id="viewport-switcher" class="hidden md:flex items-center gap-1 bg-zinc-100/90 dark:bg-charcoal p-1 rounded-xl border border-zinc-200/70 dark:border-zinc-800" title="Ganti Tampilan Desktop / Mobile">
+                    <button id="btn-mode-desktop" onclick="setViewportMode('desktop')" aria-label="Mode Desktop" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm transition-all">
+                        <i class="fa-solid fa-desktop text-[10px]"></i>
+                        <span class="mode-label">Desktop</span>
+                    </button>
+                    <button id="btn-mode-mobile" onclick="setViewportMode('mobile')" aria-label="Mode Mobile" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all">
+                        <i class="fa-solid fa-mobile-screen text-[10px]"></i>
+                        <span class="mode-label">Mobile</span>
+                    </button>
+                </div>
+
+                <!-- Dark / Light Mode Toggle -->
+                <button onclick="toggleTheme()" aria-label="Ganti Mode Gelap atau Terang" title="Ganti Mode Gelap / Terang" class="h-9 px-2.5 sm:px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center gap-1.5 text-zinc-700 dark:text-zinc-200 text-xs font-semibold transition-colors shadow-sm">
+                    <i class="theme-toggle-icon fa-solid fa-sun text-amber-500 dark:text-amber-300 text-xs"></i>
+                    <span class="theme-toggle-label hidden sm:inline text-[11px]">Terang</span>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Compact Navigation Bar -->
-        <nav aria-label="Navigasi Mobile" class="md:hidden flex items-center justify-around px-2 py-2 border-t border-zinc-200/70 dark:border-zinc-800/80 bg-alabaster/95 dark:bg-obsidian/95">
+        <nav id="mobile-nav" aria-label="Navigasi Mobile" class="md:hidden flex items-center justify-around px-2 py-2 border-t border-zinc-200/70 dark:border-zinc-800/80 bg-alabaster/95 dark:bg-obsidian/95">
             <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active flex-1 py-1.5 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-1 bg-zinc-900 text-white dark:bg-white dark:text-obsidian">
                 <i class="fa-solid fa-house text-xs"></i>
                 <span>Beranda</span>
@@ -361,529 +264,63 @@
     <!-- =================================================================
          MAIN CONTENT AREA (TABBED SECTIONS — NO LONG SCROLLING)
          ================================================================= -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-32 flex items-center">
-
-        <!-- 1. TAB BERANDA -->
-        <section id="tab-beranda" class="tab-panel active w-full">
-            <div class="max-w-2xl mx-auto text-center space-y-6">
-                <!-- Availability Pill -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-charcoal/90 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span class="text-xs font-mono text-zinc-600 dark:text-zinc-300">Siap Bekerja • Junior Programmer</span>
-                </div>
-
-                <!-- Hero Heading -->
-                <div class="space-y-3">
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                        Halo, Saya <span class="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-8" data-bind="fullName">Rico Nur Rohman</span>.
-                    </h1>
-                    <p class="text-base sm:text-lg font-mono text-zinc-500 dark:text-zinc-400" data-bind="roleTitle">
-                        Junior Web &amp; Software Developer
-                    </p>
-                </div>
-
-                <!-- Concise Summary -->
-                <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
-                    Programmer pemula yang antusias membangun aplikasi web yang bersih, responsif, dan fungsional. Terbiasa menulis kode terstruktur dan siap berkontribusi dalam tim pengembangan perangkat lunak.
-                </p>
-
-                <!-- Primary Action Buttons (Single Download CV Button) -->
-                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                    <button onclick="downloadCV()" class="px-6 py-3 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-sm shadow-lg shadow-zinc-900/10 dark:shadow-white/5 hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2.5">
-                        <i class="fa-solid fa-file-arrow-down text-xs"></i>
-                        <span>Download CV</span>
-                    </button>
-
-                    <button onclick="switchTab('proyek')" class="px-6 py-3 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite font-semibold text-sm transition-all flex items-center gap-2">
-                        <span>Lihat Proyek</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </button>
-                </div>
-
-                <!-- Social & Direct Gmail Links -->
-                <div class="pt-3 flex flex-wrap items-center justify-center gap-5 text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm">
-                    <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-                        <i class="fa-brands fa-github text-base"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a id="link-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-                        <i class="fa-brands fa-linkedin text-base"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
-                        <i class="fa-regular fa-envelope text-base"></i>
-                        <span data-bind="emailText">ricodeveloperz@gmail.com</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. TAB TENTANG -->
-        <section id="tab-tentang" class="tab-panel w-full">
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
-                <!-- Profil Singkat -->
-                <div class="md:col-span-7 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-                    <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
-                        <i class="fa-regular fa-id-badge"></i>
-                        <span>Tentang Saya</span>
-                    </div>
-                    <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Fokus pada Solusi Praktis &amp; Kode yang Rapi</h2>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                        Saya <strong class="text-zinc-900 dark:text-white">Rico Nur Rohman</strong>, seorang pengembang perangkat lunak pemula dengan minat kuat pada pengembangan aplikasi web modern (*Frontend* maupun *Backend*). Saya senang memecahkan masalah logika, mempelajari teknologi baru secara mandiri, dan mengubah ide menjadi antarmuka yang mudah digunakan.
-                    </p>
-                    <div class="grid grid-cols-2 gap-3 pt-2">
-                        <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
-                            <p class="text-[11px] font-mono text-zinc-500">Domisili</p>
-                            <p class="text-xs sm:text-sm font-semibold mt-0.5">Jawa Tengah, Indonesia</p>
-                        </div>
-                        <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
-                            <p class="text-[11px] font-mono text-zinc-500">Preferensi Kerja</p>
-                            <p class="text-xs sm:text-sm font-semibold mt-0.5">WFO / Hybrid / Remote</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pendidikan & Sertifikasi -->
-                <div class="md:col-span-5 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-                    <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        <span>Pendidikan &amp; Pelatihan</span>
-                    </div>
-
-                    <div class="space-y-4">
-                        <div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
-                            <span class="text-[11px] font-mono text-zinc-500">Lulusan / Fokus Studi</span>
-                            <h3 class="text-sm font-bold">Ilmu Pengetahuan Alam / IPA</h3>
-                            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Mempelajari konsep dasar fisika, kimia, dan biologi, termasuk fenomena alam, sistem kehidupan, energi, materi, serta penerapan metode ilmiah. Memiliki ketertarikan pada penelitian, eksperimen, analisis ilmiah, dan perkembangan ilmu pengetahuan serta teknologi. ( Tetapi saya lebih mempelajari teknologi seputar IT dengan bidang *Informatika* )</p>
-                        </div>
-
-                        <div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
-                            <span class="text-[11px] font-mono text-zinc-500">Pelatihan Mandiri &amp; Bootcamp</span>
-                            <h3 class="text-sm font-bold">Full-Stack Web Development</h3>
-                            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Membangun proyek aplikasi CRUD, integrasi REST API, autentikasi pengguna, dan manajemen versi dengan Git.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. TAB KEAHLIAN -->
-        <section id="tab-keahlian" class="tab-panel w-full">
-            <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center max-w-xl mx-auto space-y-1.5">
-                    <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Tech Stack</p>
-                    <h2 class="text-2xl font-bold tracking-tight">Keahlian Teknis</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <!-- Frontend -->
-                    <div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-laptop-code"></i>
-                            </span>
-                            <h3 class="font-bold text-sm">Frontend</h3>
-                        </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-html5 w-4 text-center text-zinc-400"></i> HTML5 &amp; Semantic Web</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-css3-alt w-4 text-center text-zinc-400"></i> CSS3 &amp; Tailwind CSS</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-js w-4 text-center text-zinc-400"></i> JavaScript (ES6+)</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-react w-4 text-center text-zinc-400"></i> React.js Dasar</li>
-                        </ul>
-                    </div>
-
-                    <!-- Backend & Database -->
-                    <div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-server"></i>
-                            </span>
-                            <h3 class="font-bold text-sm">Backend &amp; Database</h3>
-                        </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-node-js w-4 text-center text-zinc-400"></i> Node.js &amp; Express.js</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-php w-4 text-center text-zinc-400"></i> PHP &amp; Laravel Dasar</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-database w-4 text-center text-zinc-400"></i> MySQL / PostgreSQL</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-plug w-4 text-center text-zinc-400"></i> RESTful API &amp; JSON</li>
-                        </ul>
-                    </div>
-
-                    <!-- Tools & Workflow -->
-                    <div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                <i class="fa-solid fa-wrench"></i>
-                            </span>
-                            <h3 class="font-bold text-sm">Tools &amp; Workflow</h3>
-                        </div>
-                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-git-alt w-4 text-center text-zinc-400"></i> Git &amp; GitHub</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-brands fa-figma w-4 text-center text-zinc-400"></i> Figma UI Slicing</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-terminal w-4 text-center text-zinc-400"></i> Linux CLI &amp; VS Code</li>
-                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-cloud-arrow-up w-4 text-center text-zinc-400"></i> Deployment (Vercel)</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. TAB PROYEK -->
-        <section id="tab-proyek" class="tab-panel w-full">
-            <div class="max-w-4xl mx-auto space-y-6">
-                <div class="text-center max-w-xl mx-auto space-y-1.5">
-                    <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Karya Pilihan</p>
-                    <h2 class="text-2xl font-bold tracking-tight">Proyek Latihan &amp; Portofolio</h2>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <!-- Project 1 -->
-                    <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                    <i class="fa-solid fa-boxes-stacked"></i>
-                                </span>
-                                <span class="text-[11px] font-mono text-zinc-400">Full-Stack</span>
-                            </div>
-                            <h3 class="font-bold text-base">Sistem Inventaris &amp; Kasir</h3>
-                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                Aplikasi manajemen stok barang masuk/keluar, pencatatan transaksi penjualan, serta laporan stok otomatis berbasis web.
-                            </p>
-                        </div>
-                        <div class="space-y-3 pt-2">
-                            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">PHP</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">MySQL</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Tailwind</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 2 -->
-                    <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                    <i class="fa-solid fa-list-check"></i>
-                                </span>
-                                <span class="text-[11px] font-mono text-zinc-400">Web App</span>
-                            </div>
-                            <h3 class="font-bold text-base">TaskFlow Productivity</h3>
-                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                Aplikasi pengelola tugas harian dengan filter prioritas, status progres, serta penyimpanan data lokal yang cepat dan responsif.
-                            </p>
-                        </div>
-                        <div class="space-y-3 pt-2">
-                            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">JavaScript</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">HTML5</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">CSS3</span>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Project 3 -->
-                    <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-                                    <i class="fa-solid fa-code-branch"></i>
-                                </span>
-                                <span class="text-[11px] font-mono text-zinc-400">REST API</span>
-                            </div>
-                            <h3 class="font-bold text-base">API Katalog &amp; Autentikasi</h3>
-                            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                                Layanan backend RESTful API dengan sistem login JWT, validasi input, dan operasi CRUD terstruktur untuk aplikasi klien.
-                            </p>
-                        </div>
-                        <div class="space-y-3 pt-2">
-                            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Node.js</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Express</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">REST API</span>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. TAB KONTAK -->
-        <section id="tab-kontak" class="tab-panel w-full">
-            <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Info Kontak & Tombol Gmail -->
-                    <div class="lg:col-span-6 space-y-4">
-                        <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Hubungi Saya</p>
-                        <h2 class="text-2xl font-bold tracking-tight">Mari Terhubung &amp; Diskusi</h2>
-                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                            Saya terbuka untuk kesempatan kerja posisi <strong class="text-zinc-900 dark:text-white">Junior Programmer</strong>, magang, maupun proyek kolaborasi. Silakan hubungi saya langsung melalui Gmail.
-                        </p>
-
-                        <div class="pt-1 space-y-3">
-                            <div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
-                                <div class="flex items-center gap-3 overflow-hidden">
-                                    <i class="fa-regular fa-envelope text-zinc-500"></i>
-                                    <span id="contact-email-display" class="text-xs sm:text-sm font-mono truncate" data-bind="emailText">ricodeveloperz@gmail.com</span>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <button onclick="openGmailCompose()" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity">
-                                        Buka Gmail
-                                    </button>
-                                    <button onclick="copyEmail(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
-                                        Salin
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center gap-3 text-xs font-mono text-zinc-500">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span data-bind="locationText">Jawa Tengah, Indonesia (Bersedia WFO / Remote)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Formulir Pesan Cepat Langsung ke Gmail -->
-                    <div class="lg:col-span-6">
-                        <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Nama / Perusahaan</label>
-                                <input id="contact-sender-name" type="text" required placeholder="Contoh: Budi — HRD PT Teknologi Maju" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Subjek Pesan</label>
-                                <input id="contact-subject" type="text" required placeholder="Contoh: Undangan Wawancara Junior Programmer" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Pesan</label>
-                                <textarea id="contact-message" rows="3" required placeholder="Halo Rico, kami tertarik mengundang Anda untuk sesi wawancara..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"></textarea>
-                            </div>
-                            <button type="submit" class="w-full py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
-                                <i class="fa-regular fa-envelope text-xs"></i>
-                                <span>Kirim Lewat Gmail</span>
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- =================================================================
-         INTERACTIVE MOVING CHIBI COMPANION (BOTTOM STAGE)
-         ================================================================= -->
-    <div id="chibi-stage" class="fixed bottom-0 left-0 right-0 h-28 pointer-events-none z-30 overflow-hidden">
-        <!-- Subtle Ground Line -->
-        <div class="absolute bottom-2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-800 to-transparent"></div>
-
-        <!-- Walker Wrapper -->
-        <div id="chibi-walker" onclick="interactWithChibi()" title="Klik karakter atau gunakan tombol panah & spasi!" class="pointer-events-auto cursor-pointer select-none" style="position: absolute; bottom: 4px; left: 80px; width: 76px; height: 92px;">
-            <!-- Speech Bubble -->
-            <div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-[11px] font-medium shadow-md">
-                Halo! Selamat datang 👋
-            </div>
-
-            <!-- Chibi Character SVG -->
-            <div id="chibi-flip" class="w-full h-full transition-transform duration-150">
-                <svg id="chibi-svg" viewBox="0 0 100 110" class="w-full h-full chibi-body-idle overflow-visible">
-                    <!-- Ground Shadow -->
-                    <ellipse cx="50" cy="105" rx="22" ry="4" fill="rgba(0,0,0,0.22)" />
-
-                    <!-- Left Leg & Sneaker -->
-                    <g class="leg-left">
-                        <rect x="38" y="74" width="10" height="22" rx="4" fill="#18181b" />
-                        <rect x="36" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
-                        <path d="M35 94 H50 C52 94 53 96 53 99 H35 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
-                        <line x1="36" y1="97" x2="52" y2="97" stroke="#18181b" stroke-width="1.5" />
-                    </g>
-
-                    <!-- Right Leg & Sneaker -->
-                    <g class="leg-right">
-                        <rect x="52" y="74" width="10" height="22" rx="4" fill="#18181b" />
-                        <rect x="60" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
-                        <path d="M50 94 H65 C67 94 68 96 68 99 H50 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
-                        <line x1="51" y1="97" x2="67" y2="97" stroke="#18181b" stroke-width="1.5" />
-                    </g>
-
-                    <!-- Left Arm -->
-                    <g class="arm-left">
-                        <rect x="27" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
-                        <line x1="29" y1="56" x2="29" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
-                        <circle cx="31.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
-                    </g>
-
-                    <!-- Hoodie Torso -->
-                    <path d="M33 52 C33 49 67 49 67 52 L69 76 C69 78 31 78 31 76 Z" fill="#18181b" stroke="#09090b" stroke-width="1.5" />
-                    <!-- White Inner Shirt -->
-                    <path d="M46 51 L54 51 L52 76 L48 76 Z" fill="#ffffff" />
-                    <!-- Hoodie Monogram 'R' -->
-                    <text x="58" y="64" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="8.5">R</text>
-
-                    <!-- Right Arm -->
-                    <g class="arm-right">
-                        <rect x="64" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
-                        <line x1="71" y1="56" x2="71" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
-                        <circle cx="68.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
-                    </g>
-
-                    <!-- Chibi Head -->
-                    <g>
-                        <!-- Face Base -->
-                        <rect x="27" y="16" width="46" height="36" rx="17" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
-
-                        <!-- Expressive Chibi Eyes -->
-                        <g class="chibi-eye">
-                            <ellipse cx="40" cy="36" rx="4.2" ry="5" fill="#09090b" />
-                            <circle cx="38.8" cy="34.2" r="1.4" fill="#ffffff" />
-                        </g>
-                        <g class="chibi-eye">
-                            <ellipse cx="60" cy="36" rx="4.2" ry="5" fill="#09090b" />
-                            <circle cx="58.8" cy="34.2" r="1.4" fill="#ffffff" />
-                        </g>
-
-                        <!-- Subtle Blush -->
-                        <ellipse cx="34" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
-                        <ellipse cx="66" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
-
-                        <!-- Cool Slight Smile -->
-                        <path d="M47 43 Q50 45.5 53 43" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" />
-
-                        <!-- Spiky Layered Black Chibi Hair -->
-                        <path d="M23 31 C21 18 31 7 50 7 C69 7 79 18 77 31 L73 25 L68 31 L62 22 L55 30 L50 21 L44 30 L38 22 L32 30 L27 25 Z" fill="#09090b" />
-                        <!-- Top Hair Tufts -->
-                        <path d="M42 8 L46 2 L51 8 L57 3 L59 9 Z" fill="#09090b" />
-                    </g>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Compact Mini Controls (Bottom Right) -->
-        <div class="pointer-events-auto fixed bottom-3 right-3 sm:right-5 flex items-center gap-1 bg-white/85 dark:bg-charcoal/85 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 px-2 py-1 rounded-xl shadow-sm text-[11px] text-zinc-500">
-            <button onclick="nudgeWalker(-1)" title="Gerak Kiri (Panah Kiri)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-chevron-left text-[10px]"></i>
-            </button>
-            <button onclick="walkerJump()" title="Lompat (Spasi)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-arrow-up text-[10px]"></i>
-            </button>
-            <button onclick="nudgeWalker(1)" title="Gerak Kanan (Panah Kanan)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-chevron-right text-[10px]"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- =================================================================
-         TOAST NOTIFICATION
-         ================================================================= -->
-    <div id="toast" class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold shadow-xl flex items-center gap-2">
-        <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
-        <span id="toast-message">Notifikasi</span>
-    </div>
-
-    <!-- =================================================================
-         HIDDEN ATS-FRIENDLY CV FALLBACK TEMPLATE (FOR PDF EXPORT)
-         ================================================================= -->
-    <div id="cv-export-container" class="hidden fixed inset-0 z-[100] bg-white text-zinc-900 overflow-auto p-8">
-        <div id="cv-document" class="max-w-2xl mx-auto space-y-5 font-sans text-zinc-900">
-            <div class="border-b-2 border-zinc-900 pb-4">
-                <h1 id="cv-name" class="text-2xl font-extrabold uppercase tracking-tight">Rico Nur Rohman</h1>
-                <p id="cv-role" class="text-sm font-semibold text-zinc-600">Junior Web &amp; Software Developer</p>
-                <div class="flex flex-wrap gap-4 text-xs text-zinc-600 mt-2">
-                    <span id="cv-email">ricodeveloperz@gmail.com</span>
-                    <span>•</span>
-                    <span id="cv-location">Jawa Tengah, Indonesia</span>
-                </div>
-            </div>
-
-            <div>
-                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Ringkasan Profesional</h2>
-                <p class="text-xs leading-relaxed text-zinc-700">
-                    Junior Programmer yang berfokus pada pengembangan aplikasi web responsif dan terstruktur menggunakan HTML5, CSS3, Tailwind CSS, JavaScript, PHP/Laravel, serta Node.js dan MySQL.
-                </p>
-            </div>
-
-            <div>
-                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Keahlian Teknis</h2>
-                <p class="text-xs text-zinc-700">
-                    <strong>Frontend:</strong> HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), React.js Dasar<br>
-                    <strong>Backend &amp; Database:</strong> Node.js, Express.js, PHP, Laravel Dasar, MySQL, REST API<br>
-                    <strong>Tools:</strong> Git, GitHub, Figma, VS Code, Linux CLI, Vercel
-                </p>
-            </div>
-
-            <div>
-                <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Proyek Utama</h2>
-                <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
-                    <li><strong>Sistem Inventaris &amp; Kasir Web:</strong> Pengelolaan stok barang dan transaksi berbasis PHP, MySQL, dan Tailwind CSS.</li>
-                    <li><strong>TaskFlow Productivity:</strong> Aplikasi manajemen tugas harian interaktif berbasis JavaScript.</li>
-                    <li><strong>API Katalog &amp; Autentikasi:</strong> Layanan RESTful API dengan autentikasi token menggunakan Node.js dan Express.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- =================================================================
-         JAVASCRIPT LOGIC
-         ================================================================= -->
-    <script>
-        // 1. KONFIGURASI PENGGUNA (GANTI SESUAI DATA ASLI ANDA)
-        const USER_CONFIG = {
-            gmailAddress: 'ricodeveloperz@gmail.com',
-            cvFilePath: 'CV-Rico-Nur-Rohman.pdf',
-            githubUrl: 'https://github.com/Ricodeveloperz',
-            linkedinUrl: 'https://linkedin.com'
-        };
-
-        let currentProfile = {
-            fullName: 'Rico Nur Rohman',
-            brandName: 'ㅡ Portofolio',
-            roleTitle: 'Junior Web & Software Developer',
-            emailText: USER_CONFIG.gmailAddress,
-            locationText: 'Jawa Tengah, Indonesia (Bersedia WFO / Remote)'
-        };
-
-        // 2. UPGRADED ELEGANT PRELOADER ENGINE
+<!-- ... existing code ... -->
+        // 2. UPGRADED ELEGANT PRELOADER ENGINE (ERROR-SAFE & GUARANTEED COMPLETION)
         let loaderCompleted = false;
         let loaderInterval = null;
+        let loaderSafetyTimer = null;
 
         function updatePreloaderVisuals(progress) {
-            const bar = document.getElementById('loader-bar');
-            const percentText = document.getElementById('loader-percent');
-            const statusText = document.getElementById('loader-status');
-            const ring = document.getElementById('loader-ring-progress');
-            const emblem = document.getElementById('loader-emblem');
+            try {
+                const safeProgress = Math.max(0, Math.min(100, Number(progress) || 0));
+                const bar = document.getElementById('loader-bar');
+                const percentText = document.getElementById('loader-percent');
+                const statusText = document.getElementById('loader-status');
+                const ring = document.getElementById('loader-ring-progress');
+                const emblem = document.getElementById('loader-emblem');
 
-            if (bar) bar.style.width = `${progress}%`;
-            if (percentText) percentText.textContent = `${progress}%`;
+                if (bar) bar.style.width = `${safeProgress}%`;
+                if (percentText) percentText.textContent = `${safeProgress}%`;
 
-            // SVG circle circumference = 2 * PI * 46 ≈ 289.02
-            if (ring) {
-                const circumference = 289.02;
-                const offset = circumference - (progress / 100) * circumference;
-                ring.style.strokeDashoffset = offset;
-            }
-
-            if (statusText) {
-                if (progress < 28) {
-                    statusText.textContent = '> Initializing workspace...';
-                } else if (progress < 62) {
-                    statusText.textContent = '> Loading projects & UI modules...';
-                } else if (progress < 92) {
-                    statusText.textContent = '> Preparing chibi companion...';
-                } else {
-                    statusText.textContent = '> Ready. Welcome!';
+                // SVG circle circumference = 2 * PI * 46 ≈ 289.02
+                if (ring) {
+                    const circumference = 289.02;
+                    const offset = circumference - (safeProgress / 100) * circumference;
+                    ring.style.strokeDashoffset = String(offset);
                 }
-            }
 
-            if (progress >= 100 && emblem) {
-                emblem.style.transform = 'scale(1.08)';
+                if (statusText) {
+                    if (safeProgress < 28) {
+                        statusText.textContent = '> Initializing workspace...';
+                    } else if (safeProgress < 62) {
+                        statusText.textContent = '> Loading projects & UI modules...';
+                    } else if (safeProgress < 92) {
+                        statusText.textContent = '> Preparing chibi companion...';
+                    } else {
+                        statusText.textContent = '> Ready. Welcome!';
+                    }
+                }
+
+                if (safeProgress >= 100 && emblem) {
+                    emblem.style.transform = 'scale(1.08)';
+                }
+            } catch (err) {
+                // Pastikan preloader tetap lanjut jika ada kendala DOM
             }
         }
 
         function finishPreloader() {
             if (loaderCompleted) return;
             loaderCompleted = true;
-            if (loaderInterval) clearInterval(loaderInterval);
+
+            if (loaderInterval) {
+                clearInterval(loaderInterval);
+                loaderInterval = null;
+            }
+            if (loaderSafetyTimer) {
+                clearTimeout(loaderSafetyTimer);
+                loaderSafetyTimer = null;
+            }
 
             updatePreloaderVisuals(100);
 
@@ -894,22 +331,29 @@
                     setTimeout(() => {
                         preloader.style.display = 'none';
                         showWalkerQuote('Halo! Klik tab di atas ya ✨');
-                    }, 800);
+                    }, 750);
                 }
-            }, 260);
+            }, 220);
         }
 
         function runPreloader() {
             let progress = 0;
+            updatePreloaderVisuals(0);
+
+            // Fail-safe maksimal 3 detik agar preloader tidak pernah macet
+            loaderSafetyTimer = setTimeout(() => {
+                finishPreloader();
+            }, 3000);
+
             loaderInterval = setInterval(() => {
-                const step = progress < 65 ? Math.floor(Math.random() * 8) + 5 : Math.floor(Math.random() * 6) + 3;
+                const step = progress < 65 ? Math.floor(Math.random() * 10) + 7 : Math.floor(Math.random() * 8) + 5;
                 progress = Math.min(100, progress + step);
                 updatePreloaderVisuals(progress);
 
                 if (progress >= 100) {
                     finishPreloader();
                 }
-            }, 55);
+            }, 50);
         }
 
         // 3. TAB NAVIGATION CONTROLLER
@@ -918,7 +362,7 @@
             tentang: 'Rico siap belajar & berkembang cepat 🚀',
             keahlian: 'HTML, JS, PHP, Node.js & MySQL 💻',
             proyek: 'Ini beberapa karya aplikasi Rico 📂',
-            kontak: 'Yuk terhubung lewat Gmail! ✉️'
+            kontak: 'Hubungi via Gmail atau WhatsApp! 📱'
         };
 
         function switchTab(tabName) {
@@ -954,98 +398,183 @@
             }
         }
 
-        // 4. DARK / LIGHT THEME TOGGLE
+        // 4. DARK / LIGHT THEME TOGGLE (PERSISTENT & SYNCHRONIZED)
+        function syncThemeUI(isDark) {
+            document.querySelectorAll('.theme-toggle-icon').forEach(icon => {
+                icon.className = isDark
+                    ? 'theme-toggle-icon fa-solid fa-sun text-amber-300 text-xs'
+                    : 'theme-toggle-icon fa-solid fa-moon text-zinc-700 text-xs';
+            });
+            document.querySelectorAll('.theme-toggle-label').forEach(label => {
+                label.textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+            });
+        }
+
+        function initTheme() {
+            try {
+                const savedTheme = localStorage.getItem('rico-portfolio-theme');
+                const html = document.documentElement;
+                if (savedTheme === 'light') {
+                    html.classList.remove('dark');
+                    syncThemeUI(false);
+                } else {
+                    html.classList.add('dark');
+                    syncThemeUI(true);
+                }
+            } catch (err) {
+                syncThemeUI(document.documentElement.classList.contains('dark'));
+            }
+        }
+
         function toggleTheme() {
             const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
             html.classList.toggle('dark');
             const isDark = html.classList.contains('dark');
-            if (icon) {
-                icon.className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+            syncThemeUI(isDark);
+            try {
+                localStorage.setItem('rico-portfolio-theme', isDark ? 'dark' : 'light');
+            } catch (err) {
+                // Abaikan jika localStorage dibatasi
             }
+            showToast(isDark ? 'Mode Gelap diaktifkan 🌙' : 'Mode Terang diaktifkan ☀️');
             showWalkerQuote(isDark ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
         }
 
-        // 5. TOAST NOTIFICATION HELPER
-        let toastTimeout = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            if (!toast || !msgEl) return;
+        // 4B. DESKTOP & MOBILE VIEWPORT MODE SWITCHER
+        let currentViewportMode = 'desktop';
+        function setViewportMode(mode) {
+            const shell = document.getElementById('app-shell');
+            const btnDesktop = document.getElementById('btn-mode-desktop');
+            const btnMobile = document.getElementById('btn-mode-mobile');
+            if (!shell) return;
 
-            msgEl.textContent = msg;
+            currentViewportMode = mode;
+
+            if (mode === 'mobile') {
+                shell.classList.add('is-mobile-view');
+                if (btnMobile) {
+                    btnMobile.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm transition-all';
+                }
+                if (btnDesktop) {
+                    btnDesktop.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all';
+                }
+                walkerState.x = Math.min(walkerState.x, 260);
+                showToast('Tampilan Mode Mobile 📱');
+                showWalkerQuote('Mode Mobile aktif! 📱');
+            } else {
+                shell.classList.remove('is-mobile-view');
+                if (btnDesktop) {
+                    btnDesktop.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm transition-all';
+                }
+                if (btnMobile) {
+                    btnMobile.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1.5 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all';
+                }
+                showToast('Tampilan Mode Desktop 🖥️');
+                showWalkerQuote('Mode Desktop aktif! 🖥️');
+            }
+        }
+
+        // 5. TOAST NOTIFICATION & CHIBI COMPANION ENGINE
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
             toast.classList.remove('opacity-0', 'translate-y-2');
-            clearTimeout(toastTimeout);
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-2');
             }, 2800);
         }
 
-        // 6. CHIBI COMPANION MOVEMENT & INTERACTION
-        const walkerState = {
-            x: 70,
-            y: 0,
-            vy: 0,
-            dir: 1,
-            autoWalk: true,
-            isJumping: false,
-            pauseTimer: 0
-        };
-
-        let quoteTimeout = null;
+        let bubbleTimeout = null;
         function showWalkerQuote(text) {
             const bubble = document.getElementById('chibi-bubble');
             if (!bubble) return;
+
             bubble.textContent = text;
             bubble.classList.remove('opacity-0', 'scale-95');
             bubble.classList.add('opacity-100', 'scale-100');
 
-            clearTimeout(quoteTimeout);
-            quoteTimeout = setTimeout(() => {
+            if (bubbleTimeout) clearTimeout(bubbleTimeout);
+            bubbleTimeout = setTimeout(() => {
                 bubble.classList.remove('opacity-100', 'scale-100');
                 bubble.classList.add('opacity-0', 'scale-95');
             }, 3000);
         }
 
-        function walkerJump() {
-            if (!walkerState.isJumping) {
-                walkerState.isJumping = true;
-                walkerState.vy = 7.5;
+        const walkerState = {
+            x: 80,
+            y: 0,
+            vy: 0,
+            dir: 1,
+            autoWalk: true,
+            targetX: null,
+            pauseTimer: 0,
+            isJumping: false
+        };
+
+        function toggleWalkerAuto() {
+            walkerState.autoWalk = !walkerState.autoWalk;
+            walkerState.targetX = null;
+            const icon = document.getElementById('icon-walker-auto');
+            if (icon) {
+                icon.className = walkerState.autoWalk ? 'fa-solid fa-pause text-[9px]' : 'fa-solid fa-play text-[9px]';
             }
+            showWalkerQuote(walkerState.autoWalk ? 'Jalan santai lagi 🚶' : 'Istirahat sebentar 🧍');
+        }
+
+        function walkerJump() {
+            if (walkerState.isJumping) return;
+            walkerState.isJumping = true;
+            walkerState.vy = 6.8;
         }
 
         function nudgeWalker(direction) {
+            const stageEl = document.getElementById('chibi-stage');
+            const stageWidth = (stageEl && stageEl.clientWidth) ? stageEl.clientWidth : window.innerWidth;
+            walkerState.targetX = null;
             walkerState.dir = direction;
             walkerState.x += direction * 28;
-            const maxX = Math.max(80, window.innerWidth - 110);
-            walkerState.x = Math.max(16, Math.min(maxX, walkerState.x));
+            const maxX = Math.max(60, stageWidth - 96);
+            walkerState.x = Math.max(12, Math.min(maxX, walkerState.x));
             walkerState.pauseTimer = 50;
         }
 
         const chibiQuotesList = [
             'Semangat ngoding hari ini! 💻',
-            'Jangan lupa cek tab Proyek ya!',
+            'Jangan lupa cek tab Proyek ya! 📂',
             'Klik Download CV untuk simpan PDF 📄',
-            'Siap berkontribusi di tim Anda! 🚀'
+            'Siap berkontribusi sebagai Junior Programmer! 🚀'
         ];
-        let quoteIdx = 0;
+        let chibiQuoteIndex = 0;
 
         function interactWithChibi() {
             walkerJump();
-            showWalkerQuote(chibiQuotesList[quoteIdx % chibiQuotesList.length]);
-            quoteIdx++;
+            showWalkerQuote(chibiQuotesList[chibiQuoteIndex % chibiQuotesList.length]);
+            chibiQuoteIndex++;
         }
 
-        // Natural Chibi Eye Blink Loop
+        // Periodic natural eye blink for Chibi
         setInterval(() => {
-            const svg = document.getElementById('chibi-svg');
-            if (!svg) return;
-            svg.classList.add('chibi-blink');
-            setTimeout(() => svg.classList.remove('chibi-blink'), 130);
-        }, 3600);
+            const svgEl = document.getElementById('chibi-svg');
+            if (!svgEl) return;
+            svgEl.classList.add('chibi-blink');
+            setTimeout(() => svgEl.classList.remove('chibi-blink'), 140);
+        }, 3400);
 
-        // Keyboard Controls for Chibi
+        // Keyboard Controls for Chibi & Modal Escape
         window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal('project-modal');
+                closeModal('cv-preview-modal');
+                return;
+            }
             if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
             if (e.key === 'ArrowLeft') nudgeWalker(-1);
             if (e.key === 'ArrowRight') nudgeWalker(1);
@@ -1055,38 +584,39 @@
             }
         });
 
+        // 6. CHIBI ANIMATION LOOP
         function animateWalker() {
             const walkerEl = document.getElementById('chibi-walker');
             const flipEl = document.getElementById('chibi-flip');
             const svgEl = document.getElementById('chibi-svg');
+            const stageEl = document.getElementById('chibi-stage');
 
             if (walkerEl && flipEl && svgEl) {
-                const maxX = Math.max(80, window.innerWidth - 110);
+                const stageWidth = (stageEl && stageEl.clientWidth) ? stageEl.clientWidth : window.innerWidth;
+                const maxX = Math.max(60, stageWidth - 96);
+                let isMoving = false;
 
-                // Horizontal auto-patrol
-                if (walkerState.autoWalk && walkerState.pauseTimer <= 0) {
+                if (walkerState.pauseTimer > 0) {
+                    walkerState.pauseTimer--;
+                } else if (walkerState.autoWalk) {
                     walkerState.x += walkerState.dir * 0.85;
+                    isMoving = true;
+
                     if (walkerState.x >= maxX) {
                         walkerState.x = maxX;
                         walkerState.dir = -1;
-                        walkerState.pauseTimer = 70;
-                    } else if (walkerState.x <= 18) {
-                        walkerState.x = 18;
+                        walkerState.pauseTimer = 45;
+                    } else if (walkerState.x <= 16) {
+                        walkerState.x = 16;
                         walkerState.dir = 1;
-                        walkerState.pauseTimer = 70;
+                        walkerState.pauseTimer = 45;
                     }
-                    svgEl.classList.add('chibi-walking', 'chibi-body-walk');
-                    svgEl.classList.remove('chibi-body-idle');
-                } else {
-                    if (walkerState.pauseTimer > 0) walkerState.pauseTimer--;
-                    svgEl.classList.remove('chibi-walking', 'chibi-body-walk');
-                    svgEl.classList.add('chibi-body-idle');
                 }
 
                 // Jump physics
-                if (walkerState.isJumping) {
+                if (walkerState.isJumping || walkerState.y > 0) {
                     walkerState.y += walkerState.vy;
-                    walkerState.vy -= 0.45;
+                    walkerState.vy -= 0.42;
                     if (walkerState.y <= 0) {
                         walkerState.y = 0;
                         walkerState.vy = 0;
@@ -1096,13 +626,21 @@
 
                 walkerEl.style.left = `${walkerState.x}px`;
                 walkerEl.style.bottom = `${4 + walkerState.y}px`;
-                flipEl.style.transform = `scaleX(${walkerState.dir})`;
+                flipEl.style.transform = walkerState.dir === -1 ? 'scaleX(-1)' : 'scaleX(1)';
+
+                if (isMoving && !walkerState.isJumping) {
+                    svgEl.classList.add('chibi-walking', 'chibi-body-walk');
+                    svgEl.classList.remove('chibi-body-idle');
+                } else {
+                    svgEl.classList.remove('chibi-walking', 'chibi-body-walk');
+                    svgEl.classList.add('chibi-body-idle');
+                }
             }
 
             requestAnimationFrame(animateWalker);
         }
 
-        // 7. APPLY PROFILE DATA
+        // 7. APPLY PROFILE DATA TO UI
         function applyProfileData() {
             document.querySelectorAll('[data-bind]').forEach(el => {
                 const key = el.getAttribute('data-bind');
@@ -1110,22 +648,79 @@
                     el.textContent = currentProfile[key];
                 }
             });
+
+            const ghLink = document.getElementById('link-github');
+            const liLink = document.getElementById('link-linkedin');
+            const waLink = document.getElementById('link-whatsapp');
+            const contactWaLink = document.getElementById('contact-wa-link');
+            const contactTelLink = document.getElementById('contact-tel-link');
+
+            if (ghLink) ghLink.href = currentProfile.githubUrl;
+            if (liLink) liLink.href = currentProfile.linkedinUrl;
+            if (waLink) waLink.href = USER_CONFIG.whatsappUrl;
+            if (contactWaLink) contactWaLink.href = USER_CONFIG.whatsappUrl;
+            if (contactTelLink) {
+                const cleanDigits = currentProfile.phoneText.replace(/[^+\d]/g, '');
+                contactTelLink.href = `tel:${cleanDigits}`;
+            }
         }
 
-        // 8. DIRECT GMAIL INTEGRATION & COPY EMAIL
-        function openGmailCompose(subject = 'Peluang Kerja / Wawancara - Portofolio Rico Nur Rohman', body = 'Halo Rico,\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,') {
-            const targetEmail = currentProfile.emailText || USER_CONFIG.gmailAddress;
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        // 8. GMAIL, WHATSAPP & CLIPBOARD HANDLERS
+        function openGmailCompose(customSubject = '', customBody = '') {
+            const to = encodeURIComponent(currentProfile.emailText || USER_CONFIG.gmailAddress);
+            const su = encodeURIComponent(customSubject || `Peluang Kerja / Wawancara - ${currentProfile.fullName}`);
+            const body = encodeURIComponent(customBody || `Halo ${currentProfile.fullName},\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,`);
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`;
+            showToast(`Membuka Gmail ke ${currentProfile.emailText}...`);
             window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-            showToast(`Membuka Gmail ke ${targetEmail}...`);
+        }
+
+        function openWhatsAppChat(e) {
+            if (e) e.preventDefault();
+            const phoneDisplay = currentProfile.phoneText || USER_CONFIG.phoneNumber;
+            const text = encodeURIComponent(`Halo ${currentProfile.fullName}, saya melihat portofolio Anda dan ingin berdiskusi lebih lanjut.`);
+            const waUrl = `${USER_CONFIG.whatsappUrl}?text=${text}`;
+            showToast(`Membuka WhatsApp ke ${phoneDisplay}...`);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        function copyTextSafe(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackCopyText(text, successMsg));
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            try {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast(successMsg);
+            } catch (err) {
+                showToast(`Info: ${text}`);
+            }
         }
 
         function copyEmail(e) {
             if (e) e.preventDefault();
             const email = currentProfile.emailText || USER_CONFIG.gmailAddress;
-            navigator.clipboard.writeText(email).then(() => {
-                showToast(`Email "${email}" disalin!`);
-            });
+            copyTextSafe(email, `Email "${email}" disalin!`);
+        }
+
+        function copyPhone(e) {
+            if (e) e.preventDefault();
+            const phone = currentProfile.phoneText || USER_CONFIG.phoneNumber;
+            copyTextSafe(phone, `Nomor "${phone}" disalin!`);
         }
 
         function handleContactSubmit(e) {
@@ -1156,6 +751,7 @@
             document.getElementById('cv-name').textContent = currentProfile.fullName;
             document.getElementById('cv-role').textContent = currentProfile.roleTitle;
             document.getElementById('cv-email').textContent = currentProfile.emailText;
+            document.getElementById('cv-phone').textContent = currentProfile.phoneText;
             document.getElementById('cv-location').textContent = currentProfile.locationText;
 
             const wrapper = document.getElementById('cv-export-container');
@@ -1215,17 +811,99 @@
             generateFallbackPDF(fallbackName);
         }
 
-        // INISIALISASI SAAT HALAMAN DIMUAT
-        window.onload = function () {
-            const gh = document.getElementById('link-github');
-            const li = document.getElementById('link-linkedin');
-            if (gh && USER_CONFIG.githubUrl) gh.href = USER_CONFIG.githubUrl;
-            if (li && USER_CONFIG.linkedinUrl) li.href = USER_CONFIG.linkedinUrl;
+        // 10. REAL-TIME WIB (WAKTU INDONESIA BARAT / ASIA/JAKARTA) CLOCK
+        function updateWibClock() {
+            try {
+                const now = new Date();
+                const parts = new Intl.DateTimeFormat('en-GB', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).formatToParts(now);
 
+                const hour = parts.find(p => p.type === 'hour')?.value || '00';
+                const minute = parts.find(p => p.type === 'minute')?.value || '00';
+                const second = parts.find(p => p.type === 'second')?.value || '00';
+                const wibTime = `${hour}:${minute}:${second}`;
+
+                const wibDate = new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                }).format(now);
+
+                const timeEl = document.getElementById('wib-clock-time');
+                const badgeEl = document.getElementById('wib-clock-badge');
+                const preloaderTimeEl = document.getElementById('preloader-clock-time');
+                const preloaderDateEl = document.getElementById('preloader-clock-date');
+
+                if (timeEl) timeEl.textContent = wibTime;
+                if (badgeEl) badgeEl.title = `${wibDate} • ${wibTime} WIB`;
+                if (preloaderTimeEl) preloaderTimeEl.textContent = wibTime;
+                if (preloaderDateEl) preloaderDateEl.textContent = wibDate;
+            } catch (err) {
+                // Fallback waktu lokal perangkat jika zona waktu IANA tidak tersedia
+                const fallbackNow = new Date();
+                const fallbackStr = fallbackNow.toTimeString().slice(0, 8);
+                const timeEl = document.getElementById('wib-clock-time');
+                const preloaderTimeEl = document.getElementById('preloader-clock-time');
+                if (timeEl) timeEl.textContent = fallbackStr;
+                if (preloaderTimeEl) preloaderTimeEl.textContent = fallbackStr;
+            }
+        }
+
+        // INISIALISASI LANGSUNG & AMAN SAAT DOM SIAP
+        let appInitialized = false;
+        function initializePortfolio() {
+            if (appInitialized) return;
+            appInitialized = true;
+
+            initTheme();
+            renderProjects('all');
             applyProfileData();
+            updateWibClock();
+            setInterval(updateWibClock, 1000);
             runPreloader();
             animateWalker();
-        };
+
+            // Touch swipe gesture support for mobile tab navigation
+            const mainEl = document.getElementById('main-content');
+            const tabOrder = ['beranda', 'tentang', 'keahlian', 'proyek', 'kontak'];
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            if (mainEl) {
+                mainEl.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                    touchStartY = e.changedTouches[0].screenY;
+                }, { passive: true });
+
+                mainEl.addEventListener('touchend', (e) => {
+                    const diffX = e.changedTouches[0].screenX - touchStartX;
+                    const diffY = e.changedTouches[0].screenY - touchStartY;
+                    if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+                        const activeBtn = document.querySelector('.nav-btn.active');
+                        const currentTab = activeBtn ? activeBtn.getAttribute('data-tab') : 'beranda';
+                        const idx = tabOrder.indexOf(currentTab);
+                        if (diffX < 0 && idx < tabOrder.length - 1) {
+                            switchTab(tabOrder[idx + 1]);
+                        } else if (diffX > 0 && idx > 0) {
+                            switchTab(tabOrder[idx - 1]);
+                        }
+                    }
+                }, { passive: true });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializePortfolio);
+        } else {
+            initializePortfolio();
+        }
     </script>
 </body>
 </html>
