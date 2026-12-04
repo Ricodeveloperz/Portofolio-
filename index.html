@@ -4,1498 +4,1647 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rico Nur Rohman — Junior Programmer & QC Portfolio</title>
-​<!-- Dynamic SVG Favicon -->
+<!-- Dynamic SVG Favicon -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23ffffff' stroke-opacity='0.2' stroke-width='2'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='32'%3ER%3C/text%3E%3C/svg%3E">
-​<!-- Google Fonts -->
+<!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-​<!-- Font Awesome Icons -->
+<!-- Font Awesome Icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-​<!-- Tailwind CSS -->
+<!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: {
-sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-mono: ['"JetBrains Mono"', 'monospace'],
-},
-colors: {
-obsidian: '#09090b',
-charcoal: '#121215',
-graphite: '#1c1c21',
-alabaster: '#fafafa',
-}
-}
-}
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      colors: {
+        obsidian: '#09090b',
+        charcoal: '#121215',
+        graphite: '#1c1c21',
+        alabaster: '#fafafa',
+      }
+    }
+  }
 }
 </script>
-​<!-- HTML2PDF Fallback Library -->
+<!-- HTML2PDF Fallback Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-​<style>
+<style>
 * {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
-​body {
-overflow-x: hidden;
-transition: background-color 0.35s ease, color 0.35s ease;
+body {
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
-​/* =========================================
+/* =========================================
 UPGRADED ELEGANT PRELOADER STYLES
 ========================================= */
 #preloader {
-position: fixed;
-inset: 0;
-z-index: 9999;
-background: radial-gradient(circle at 50% 42%, #18181f 0%, #09090b 65%, #050507 100%);
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
-overflow: hidden;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 42%, #18181f 0%, #09090b 65%, #050507 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.65s ease;
+  overflow: hidden;
 }
-​#preloader.preloader-exit {
-transform: translateY(-100%);
-opacity: 0;
-pointer-events: none;
+#preloader.preloader-exit {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
 }
-​.loader-grid-bg {
-position: absolute;
-inset: 0;
-background-image:
-linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-background-size: 44px 44px;
-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
--webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
-pointer-events: none;
+.loader-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+  pointer-events: none;
 }
-​.loader-ambient-orb {
-position: absolute;
-width: 340px;
-height: 340px;
-border-radius: 9999px;
-background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
-filter: blur(24px);
-animation: orbPulse 3s ease-in-out infinite;
-pointer-events: none;
+.loader-ambient-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(24px);
+  animation: orbPulse 3s ease-in-out infinite;
+  pointer-events: none;
 }
-​@keyframes orbPulse {
-0%, 100% { transform: scale(0.92); opacity: 0.55; }
-50% { transform: scale(1.1); opacity: 0.95; }
+@keyframes orbPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 0.95; }
 }
-​.loader-ring-spin {
-animation: slowRotate 8s linear infinite;
-transform-origin: 60px 60px;
+.loader-ring-spin {
+  animation: slowRotate 8s linear infinite;
+  transform-origin: 60px 60px;
 }
-​@keyframes slowRotate {
-from { transform: rotate(0deg); }
-to { transform: rotate(360deg); }
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
-​.loader-shimmer {
-position: relative;
-overflow: hidden;
+.loader-shimmer {
+  position: relative;
+  overflow: hidden;
 }
-​.loader-shimmer::after {
-content: '';
-position: absolute;
-top: 0;
-left: -100%;
-width: 60%;
-height: 100%;
-background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
-animation: shimmerSlide 1.4s infinite;
+.loader-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  animation: shimmerSlide 1.4s infinite;
 }
-​@keyframes shimmerSlide {
-100% { left: 200%; }
+@keyframes shimmerSlide {
+  100% { left: 200%; }
 }
-​/* =========================================
+/* =========================================
 MONITORING PULSE BARS
 ========================================= */
 @keyframes barPulse {
-0%, 100% { transform: scaleY(0.35); }
-50% { transform: scaleY(1); }
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
 }
-​.monitor-wave span {
-display: inline-block;
-width: 3px;
-height: 12px;
-border-radius: 9999px;
-background-color: #10b981;
-transform-origin: bottom;
-animation: barPulse 1.2s ease-in-out infinite;
+.monitor-wave span {
+  display: inline-block;
+  width: 3px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #10b981;
+  transform-origin: bottom;
+  animation: barPulse 1.2s ease-in-out infinite;
 }
-​.monitor-wave span:nth-child(2) { animation-delay: 0.2s; }
+.monitor-wave span:nth-child(2) { animation-delay: 0.2s; }
 .monitor-wave span:nth-child(3) { animation-delay: 0.4s; }
 .monitor-wave span:nth-child(4) { animation-delay: 0.15s; }
 .monitor-wave span:nth-child(5) { animation-delay: 0.35s; }
-​/* =========================================
+/* =========================================
 TAB PANEL TRANSITION
 ========================================= */
 .tab-panel {
-display: none;
-animation: panelFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: none;
+  animation: panelFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-​.tab-panel.active {
-display: block;
+.tab-panel.active {
+  display: block;
 }
-​@keyframes panelFadeIn {
-from {
-opacity: 0;
-transform: translateY(10px);
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-to {
-opacity: 1;
-transform: translateY(0);
-}
-}
-​/* =========================================
+/* =========================================
 CHIBI CHARACTER ANIMATIONS
 ========================================= */
 @keyframes chibiIdle {
-0%, 100% { transform: translateY(0px); }
-50% { transform: translateY(-2.5px); }
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2.5px); }
 }
-​@keyframes chibiWalk {
-0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
-50% { transform: translateY(-4px) rotate(1.5deg); }
+@keyframes chibiWalk {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-4px) rotate(1.5deg); }
 }
-​@keyframes legSwingLeft {
-0%, 100% { transform: rotate(-18deg); }
-50% { transform: rotate(18deg); }
+@keyframes legSwingLeft {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
 }
-​@keyframes legSwingRight {
-0%, 100% { transform: rotate(18deg); }
-50% { transform: rotate(-18deg); }
+@keyframes legSwingRight {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
 }
-​@keyframes armSwingLeft {
-0%, 100% { transform: rotate(14deg); }
-50% { transform: rotate(-14deg); }
+@keyframes armSwingLeft {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-14deg); }
 }
-​@keyframes armSwingRight {
-0%, 100% { transform: rotate(-14deg); }
-50% { transform: rotate(14deg); }
+@keyframes armSwingRight {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
 }
-​.chibi-body-idle {
-animation: chibiIdle 2.2s ease-in-out infinite;
-transform-origin: center bottom;
+.chibi-body-idle {
+  animation: chibiIdle 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
 }
-​.chibi-body-walk {
-animation: chibiWalk 0.42s ease-in-out infinite;
-transform-origin: center bottom;
+.chibi-body-walk {
+  animation: chibiWalk 0.42s ease-in-out infinite;
+  transform-origin: center bottom;
 }
-​.chibi-walking .leg-left {
-animation: legSwingLeft 0.42s ease-in-out infinite;
-transform-origin: 43px 76px;
+.chibi-walking .leg-left {
+  animation: legSwingLeft 0.42s ease-in-out infinite;
+  transform-origin: 43px 76px;
 }
-​.chibi-walking .leg-right {
-animation: legSwingRight 0.42s ease-in-out infinite;
-transform-origin: 57px 76px;
+.chibi-walking .leg-right {
+  animation: legSwingRight 0.42s ease-in-out infinite;
+  transform-origin: 57px 76px;
 }
-​.chibi-walking .arm-left {
-animation: armSwingLeft 0.42s ease-in-out infinite;
-transform-origin: 34px 55px;
+.chibi-walking .arm-left {
+  animation: armSwingLeft 0.42s ease-in-out infinite;
+  transform-origin: 34px 55px;
 }
-​.chibi-walking .arm-right {
-animation: armSwingRight 0.42s ease-in-out infinite;
-transform-origin: 66px 55px;
+.chibi-walking .arm-right {
+  animation: armSwingRight 0.42s ease-in-out infinite;
+  transform-origin: 66px 55px;
 }
-​/* Eye Blink */
+/* Eye Blink */
 .chibi-eye {
-transform-origin: center;
-transition: transform 0.08s ease;
+  transform-origin: center;
+  transition: transform 0.08s ease;
 }
 .chibi-blink .chibi-eye {
-transform: scaleY(0.08);
+  transform: scaleY(0.08);
 }
-​/* Subtle Background Grid */
+/* Subtle Background Grid */
 .bg-subtle-grid {
-background-image: radial-gradient(rgba(120, 120, 130, 0.14) 1px, transparent 1px);
-background-size: 26px 26px;
+  background-image: radial-gradient(rgba(120, 120, 130, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
-​/* Modal Animation */
+/* Modal Animation */
 @keyframes modalPopIn {
-from {
-opacity: 0;
-transform: scale(0.96) translateY(8px);
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
-to {
-opacity: 1;
-transform: scale(1) translateY(0);
-}
-}
-​.modal-card-animate {
-animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.modal-card-animate {
+  animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 </style>
 </head>
 <body class="bg-alabaster text-zinc-900 dark:bg-obsidian dark:text-zinc-100 font-sans min-h-screen flex flex-col justify-between bg-subtle-grid selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-obsidian">
-​<!-- =================================================================
+
+<!-- =================================================================
 UPGRADED ELEGANT LOADING SCREEN (PRELOADER)
 ================================================================= -->
 <div id="preloader" role="status" aria-live="polite">
-<div class="loader-grid-bg"></div>
-<div class="loader-ambient-orb"></div>
-​<div class="relative z-10 flex flex-col items-center px-6 max-w-sm w-full text-center">
-<!-- Animated Orbital Monogram Emblem -->
-<div class="relative w-28 h-28 flex items-center justify-center mb-6">
-<svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
-<!-- Outer faint dashed track -->
-<circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6" class="loader-ring-spin" />
-<!-- Base progress track -->
-<circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
-<!-- Dynamic progress arc -->
-<circle id="loader-ring-progress" cx="60" cy="60" r="46" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
-stroke-dasharray="289.02" stroke-dashoffset="289.02"
-style="transition: stroke-dashoffset 0.18s ease-out; filter: drop-shadow(0 0 8px rgba(255,255,255,0.45));" />
-</svg>
-​<!-- Center Monogram Badge -->
-<div id="loader-emblem" class="absolute w-16 h-16 rounded-2xl bg-zinc-900/90 border border-white/15 shadow-2xl flex items-center justify-center backdrop-blur-md transition-transform duration-300">
-<span class="text-white font-extrabold text-2xl tracking-tighter">R</span>
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 ml-0.5 mb-3 animate-pulse"></span>
+  <div class="loader-grid-bg"></div>
+  <div class="loader-ambient-orb"></div>
+  
+  <div class="relative z-10 flex flex-col items-center px-6 max-w-sm w-full text-center">
+    <!-- Animated Orbital Monogram Emblem -->
+    <div class="relative w-28 h-28 flex items-center justify-center mb-6">
+      <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+        <!-- Outer faint dashed track -->
+        <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="4 6" class="loader-ring-spin" />
+        <!-- Base progress track -->
+        <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2.5" />
+        <!-- Dynamic progress arc -->
+        <circle id="loader-ring-progress" cx="60" cy="60" r="46" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"
+          stroke-dasharray="289.02" stroke-dashoffset="289.02"
+          style="transition: stroke-dashoffset 0.18s ease-out; filter: drop-shadow(0 0 8px rgba(255,255,255,0.45));" />
+      </svg>
+      
+      <!-- Center Monogram Badge -->
+      <div id="loader-emblem" class="absolute w-16 h-16 rounded-2xl bg-zinc-900/90 border border-white/15 shadow-2xl flex items-center justify-center backdrop-blur-md transition-transform duration-300">
+        <span class="text-white font-extrabold text-2xl tracking-tighter">R</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 ml-0.5 mb-3 animate-pulse"></span>
+      </div>
+    </div>
+    
+    <!-- Brand & Name -->
+    <div class="space-y-1 mb-6">
+      <p class="text-[11px] font-mono uppercase tracking-[0.28em] text-zinc-400">Portfolio Environment</p>
+      <h2 class="text-white font-bold text-lg tracking-tight">Rico Nur Rohman</h2>
+    </div>
+    
+    <!-- Progress Bar & Percentage -->
+    <div class="w-full space-y-2.5">
+      <div class="flex items-center justify-between text-xs font-mono">
+        <span id="loader-status" class="text-zinc-400 truncate pr-2">&gt; Initializing workspace...</span>
+        <span id="loader-percent" class="text-white font-semibold tabular-nums">0%</span>
+      </div>
+      
+      <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-[1px]">
+        <div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-zinc-400 via-white to-white rounded-full loader-shimmer transition-all duration-150 ease-out"></div>
+      </div>
+    </div>
+    
+    <!-- Subtle Skip Button -->
+    <button onclick="finishPreloader()" class="mt-8 text-[11px] font-mono text-zinc-500 hover:text-zinc-200 transition-colors tracking-wider uppercase">
+      Lewati →
+    </button>
+  </div>
 </div>
-</div>
-​<!-- Brand & Name -->
-<div class="space-y-1 mb-6">
-<p class="text-[11px] font-mono uppercase tracking-[0.28em] text-zinc-400">Portfolio Environment</p>
-<h2 class="text-white font-bold text-lg tracking-tight">Rico Nur Rohman</h2>
-</div>
-​<!-- Progress Bar & Percentage -->
-<div class="w-full space-y-2.5">
-<div class="flex items-center justify-between text-xs font-mono">
-<span id="loader-status" class="text-zinc-400 truncate pr-2">> Initializing workspace...</span>
-<span id="loader-percent" class="text-white font-semibold tabular-nums">0%</span>
-</div>
-​<div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden p-[1px]">
-<div id="loader-bar" class="h-full w-0 bg-gradient-to-r from-zinc-400 via-white to-white rounded-full loader-shimmer transition-all duration-150 ease-out"></div>
-</div>
-</div>
-​<!-- Subtle Skip Button -->
-<button onclick="finishPreloader()" class="mt-8 text-[11px] font-mono text-zinc-500 hover:text-zinc-200 transition-colors tracking-wider uppercase">
-Lewati →
-</button>
-</div>
-</div>
-​<!-- =================================================================
+
+<!-- =================================================================
 CLEAN MINIMALIST SINGLE-ROW NAVIGATION BAR
 ================================================================= -->
 <header class="sticky top-0 z-40 backdrop-blur-xl bg-alabaster/80 dark:bg-obsidian/80 border-b border-zinc-200/80 dark:border-zinc-800/80">
-<div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-<!-- Brand Logo -->
-<button onclick="switchTab('beranda')" class="flex items-center gap-2.5 text-left group shrink-0">
-<span class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-R
-</span>
-<span class="font-bold tracking-tight text-sm sm:text-base" data-bind="brandName">Rico.dev</span>
-</button>
-​<!-- Desktop Navigation Tabs -->
-<nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-zinc-100/90 dark:bg-charcoal p-1 rounded-2xl border border-zinc-200/70 dark:border-zinc-800">
-<button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm">
-<i class="fa-solid fa-house text-[11px]"></i>
-<span>Beranda</span>
-</button>
-<button data-tab="tentang" onclick="switchTab('tentang')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
-<i class="fa-regular fa-user text-[11px]"></i>
-<span>Tentang</span>
-</button>
-<button data-tab="keahlian" onclick="switchTab('keahlian')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
-<i class="fa-solid fa-code text-[11px]"></i>
-<span>Keahlian</span>
-</button>
-<button data-tab="proyek" onclick="switchTab('proyek')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
-<i class="fa-regular fa-folder-open text-[11px]"></i>
-<span>Proyek</span>
-</button>
-<button data-tab="kontak" onclick="switchTab('kontak')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
-<i class="fa-regular fa-paper-plane text-[11px]"></i>
-<span>Kontak</span>
-</button>
-</nav>
-​<!-- Right Actions (Realtime WIB Clock & Theme Toggle) -->
-<div class="flex items-center gap-2 shrink-0">
-<div id="wib-clock-box" title="Waktu Indonesia Barat (WIB)" class="h-9 px-2.5 sm:px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-zinc-700 dark:text-zinc-300 shadow-sm select-none">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-<span id="wib-clock-time" class="tabular-nums font-semibold">--:--:--</span>
-<span class="text-[10px] font-bold text-zinc-400 dark:text-zinc-500">WIB</span>
-</div>
-​<button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
-<i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
-</button>
-</div>
-</div>
-​<!-- Mobile Compact Navigation Bar -->
-<nav aria-label="Navigasi Mobile" class="md:hidden flex items-center justify-around px-2 py-2 border-t border-zinc-200/70 dark:border-zinc-800/80 bg-alabaster/95 dark:bg-obsidian/95">
-<button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active flex-1 py-1.5 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-1 bg-zinc-900 text-white dark:bg-white dark:text-obsidian">
-<i class="fa-solid fa-house text-xs"></i>
-<span>Beranda</span>
-</button>
-<button data-tab="tentang" onclick="switchTab('tentang')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
-<i class="fa-regular fa-user text-xs"></i>
-<span>Tentang</span>
-</button>
-<button data-tab="keahlian" onclick="switchTab('keahlian')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
-<i class="fa-solid fa-code text-xs"></i>
-<span>Keahlian</span>
-</button>
-<button data-tab="proyek" onclick="switchTab('proyek')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
-<i class="fa-regular fa-folder-open text-xs"></i>
-<span>Proyek</span>
-</button>
-<button data-tab="kontak" onclick="switchTab('kontak')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
-<i class="fa-regular fa-paper-plane text-xs"></i>
-<span>Kontak</span>
-</button>
-</nav>
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <!-- Brand Logo -->
+    <button onclick="switchTab('beranda')" class="flex items-center gap-2.5 text-left group shrink-0">
+      <span class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-extrabold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+        R
+      </span>
+      <span class="font-bold tracking-tight text-sm sm:text-base" data-bind="brandName">Rico.dev</span>
+    </button>
+    
+    <!-- Desktop Navigation Tabs -->
+    <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-zinc-100/90 dark:bg-charcoal p-1 rounded-2xl border border-zinc-200/70 dark:border-zinc-800">
+      <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm">
+        <i class="fa-solid fa-house text-[11px]"></i>
+        <span>Beranda</span>
+      </button>
+      <button data-tab="tentang" onclick="switchTab('tentang')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
+        <i class="fa-regular fa-user text-[11px]"></i>
+        <span>Tentang</span>
+      </button>
+      <button data-tab="keahlian" onclick="switchTab('keahlian')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
+        <i class="fa-solid fa-code text-[11px]"></i>
+        <span>Keahlian</span>
+      </button>
+      <button data-tab="proyek" onclick="switchTab('proyek')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
+        <i class="fa-regular fa-folder-open text-[11px]"></i>
+        <span>Proyek</span>
+      </button>
+      <button data-tab="kontak" onclick="switchTab('kontak')" class="nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2">
+        <i class="fa-regular fa-paper-plane text-[11px]"></i>
+        <span>Kontak</span>
+      </button>
+    </nav>
+    
+    <!-- Right Actions (Realtime WIB Clock & Theme Toggle) -->
+    <div class="flex items-center gap-2 shrink-0">
+      <div id="wib-clock-box" title="Waktu Indonesia Barat (WIB)" class="h-9 px-2.5 sm:px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-zinc-700 dark:text-zinc-300 shadow-sm select-none">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="wib-clock-time" class="tabular-nums font-semibold">--:--:--</span>
+        <span class="text-[10px] font-bold text-zinc-400 dark:text-zinc-500">WIB</span>
+      </div>
+      
+      <button onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
+        <i id="theme-icon" class="fa-solid fa-sun text-xs"></i>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Compact Navigation Bar -->
+  <nav aria-label="Navigasi Mobile" class="md:hidden flex items-center justify-around px-2 py-2 border-t border-zinc-200/70 dark:border-zinc-800/80 bg-alabaster/95 dark:bg-obsidian/95">
+    <button data-tab="beranda" onclick="switchTab('beranda')" class="nav-btn active flex-1 py-1.5 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-1 bg-zinc-900 text-white dark:bg-white dark:text-obsidian">
+      <i class="fa-solid fa-house text-xs"></i>
+      <span>Beranda</span>
+    </button>
+    <button data-tab="tentang" onclick="switchTab('tentang')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
+      <i class="fa-regular fa-user text-xs"></i>
+      <span>Tentang</span>
+    </button>
+    <button data-tab="keahlian" onclick="switchTab('keahlian')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
+      <i class="fa-solid fa-code text-xs"></i>
+      <span>Keahlian</span>
+    </button>
+    <button data-tab="proyek" onclick="switchTab('proyek')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
+      <i class="fa-regular fa-folder-open text-xs"></i>
+      <span>Proyek</span>
+    </button>
+    <button data-tab="kontak" onclick="switchTab('kontak')" class="nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1">
+      <i class="fa-regular fa-paper-plane text-xs"></i>
+      <span>Kontak</span>
+    </button>
+  </nav>
 </header>
-​<!-- =================================================================
+
+<!-- =================================================================
 MAIN CONTENT AREA (TABBED SECTIONS)
 ================================================================= -->
 <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-48 flex items-center">
-​<!-- 1. TAB BERANDA (HERO + STATISTIK + MONITORING) -->
-<section id="tab-beranda" class="tab-panel active w-full">
-<div class="max-w-4xl mx-auto space-y-6">
-<!-- Hero Header -->
-<div class="max-w-2xl mx-auto text-center space-y-4">
-<!-- Availability Pill -->
-<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-charcoal/90 shadow-sm">
-<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-<span class="text-xs font-mono text-zinc-600 dark:text-zinc-300">Siap Bekerja • Junior Programmer & QC</span>
-</div>
-​<!-- Hero Heading -->
-<div class="space-y-2">
-<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-Halo, Saya <span class="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-8" data-bind="fullName">Rico Nur Rohman</span>.
-</h1>
-<p class="text-sm sm:text-base font-mono text-zinc-500 dark:text-zinc-400" data-bind="roleTitle">
-Junior Web Developer & Quality Control Specialist
-</p>
-</div>
-​<!-- Concise Summary -->
-<p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
-Programmer pemula yang antusias membangun aplikasi web yang bersih, responsif, dan fungsional. Memiliki pengalaman industri manufaktur yang teliti serta siap berkontribusi dalam tim.
-</p>
-​<!-- Primary Action Buttons (Pop-up Lihat CV asli) -->
-<div class="pt-1 flex flex-wrap items-center justify-center gap-3">
-<button onclick="openCVModal()" class="px-5 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-xs sm:text-sm shadow-lg shadow-zinc-900/10 dark:shadow-white/5 hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2">
-<i class="fa-regular fa-file-lines text-xs"></i>
-<span>Lihat CV Resmi</span>
-</button>
-​<button onclick="switchTab('proyek')" class="px-5 py-2.5 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
-<span>Lihat Proyek</span>
-<i class="fa-solid fa-arrow-right text-xs"></i>
-</button>
-</div>
-​<!-- Social, WhatsApp & Direct Gmail Links -->
-<div class="pt-1 flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-zinc-500 dark:text-zinc-400 text-xs">
-<a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-<i class="fa-brands fa-github text-sm"></i>
-<span>GitHub</span>
-</a>
-<a id="link-instagram" href="https://instagram.com/koko_krunchye" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
-<i class="fa-brands fa-instagram text-sm"></i>
-<span>@koko_krunchye</span>
-</a>
-<a id="link-whatsapp-home" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5" title="Hubungi via WhatsApp">
-<i class="fa-brands fa-whatsapp text-sm"></i>
-<span>WhatsApp</span>
-</a>
-<button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
-<i class="fa-regular fa-envelope text-sm"></i>
-<span data-bind="emailText">ricodeveloperz@gmail.com</span>
-</button>
-</div>
-</div>
-​<!-- STATISTIK RINGKAS DEVELOPER -->
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-<div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
-<div>
-<p class="text-[11px] font-mono text-zinc-500">Proyek Utama</p>
-<p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="3" data-stat-suffix="+">3+</p>
-<p class="text-[10px] text-zinc-400 mt-0.5">Full-Stack & API</p>
-</div>
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
-<i class="fa-solid fa-folder-tree"></i>
-</span>
-</div>
-​<div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
-<div>
-<p class="text-[11px] font-mono text-zinc-500">Tech Stack</p>
-<p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="12" data-stat-suffix="+">12+</p>
-<p class="text-[10px] text-zinc-400 mt-0.5">Bahasa & Tools</p>
-</div>
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
-<i class="fa-solid fa-layer-group"></i>
-</span>
-</div>
-​<div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
-<div>
-<p class="text-[11px] font-mono text-zinc-500">Total Commit</p>
-<p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="250" data-stat-suffix="+">250+</p>
-<p class="text-[10px] text-zinc-400 mt-0.5">Latihan & Git</p>
-</div>
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
-<i class="fa-solid fa-code-commit"></i>
-</span>
-</div>
-​<div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
-<div>
-<p class="text-[11px] font-mono text-zinc-500">Kesiapan Kerja</p>
-<p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums text-emerald-600 dark:text-emerald-400" data-stat-target="100" data-stat-suffix="%">100%</p>
-<p class="text-[10px] text-zinc-400 mt-0.5">WFO / Remote</p>
-</div>
-<span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs">
-<i class="fa-solid fa-bolt"></i>
-</span>
-</div>
-</div>
-​<!-- LIVE SYSTEM & PORTFOLIO MONITORING PANEL -->
-<div class="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-charcoal/95 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-4">
-<!-- Top Header -->
-<div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200/70 dark:border-zinc-800">
-<div class="flex items-center gap-2.5">
-<span class="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-obsidian flex items-center justify-center text-xs">
-<i class="fa-solid fa-wave-square"></i>
-</span>
-<div>
-<h2 class="text-xs font-bold uppercase tracking-wider">System & Portfolio Monitoring</h2>
-<p class="text-[10px] font-mono text-zinc-500">Realtime Telemetry & Availability Status</p>
-</div>
-</div>
-​<div class="flex items-center gap-3">
-<div class="monitor-wave flex items-end gap-0.5 h-3" aria-hidden="true">
-<span></span><span></span><span></span><span></span><span></span>
-</div>
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-semibold">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-ALL SYSTEMS ONLINE
-</span>
-</div>
-</div>
-​<!-- Monitoring Telemetry Grid -->
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<!-- Render FPS -->
-<div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-<span>Render Frame</span>
-<i class="fa-solid fa-gauge-high text-[10px]"></i>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-sm sm:text-base font-mono font-bold tabular-nums"><span id="monitor-fps">60</span> FPS</span>
-<span id="monitor-fps-label" class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Optimal</span>
-</div>
-<div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-<div id="monitor-fps-bar" class="h-full w-full bg-emerald-500 rounded-full transition-all duration-300"></div>
-</div>
-</div>
-​<!-- Session Uptime -->
-<div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-<span>Session Uptime</span>
-<i class="fa-regular fa-clock text-[10px]"></i>
-</div>
-<div class="flex items-baseline justify-between">
-<span id="monitor-uptime" class="text-sm sm:text-base font-mono font-bold tabular-nums">00m 00s</span>
-<span class="text-[10px] font-mono text-zinc-400">Live</span>
-</div>
-<div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-<div class="h-full w-4/5 bg-zinc-800 dark:bg-zinc-300 rounded-full"></div>
-</div>
-</div>
-​<!-- Load Latency -->
-<div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-<span>UI Latency</span>
-<i class="fa-solid fa-signal text-[10px]"></i>
-</div>
-<div class="flex items-baseline justify-between">
-<span id="monitor-latency" class="text-sm sm:text-base font-mono font-bold tabular-nums">12 ms</span>
-<span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Low Ping</span>
-</div>
-<div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-<div class="h-full w-11/12 bg-emerald-500 rounded-full"></div>
-</div>
-</div>
-​<!-- Contact Gateway Status -->
-<div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
-<div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
-<span>Saluran Kontak</span>
-<i class="fa-solid fa-satellite-dish text-[10px]"></i>
-</div>
-<div class="flex items-baseline justify-between">
-<span class="text-sm sm:text-base font-mono font-bold">WA & Gmail</span>
-<span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Aktif</span>
-</div>
-<div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
-<div class="h-full w-full bg-emerald-500 rounded-full"></div>
-</div>
-</div>
-</div>
-​<!-- Live Console Telemetry Footer -->
-<div class="px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-obsidian/80 border border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
-<span id="monitor-log" class="truncate">> [MONITOR] Sistem aktif • Viewport siap • Zona waktu: WIB (UTC+7)</span>
-<span class="shrink-0 text-[10px] text-zinc-400 hidden sm:inline">v2.5-live</span>
-</div>
-</div>
-</div>
-</section>
-​<!-- 2. TAB TENTANG -->
-<section id="tab-tentang" class="tab-panel w-full">
-<div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
-<!-- Profil Singkat -->
-<div class="md:col-span-7 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-<div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
-<i class="fa-regular fa-id-badge"></i>
-<span>Tentang Saya</span>
-</div>
-<h2 class="text-xl sm:text-2xl font-bold tracking-tight">Fokus pada Solusi Praktis & Etos Kerja Tinggi</h2>
-<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-Saya <strong class="text-zinc-900 dark:text-white">Rico Nur Rohman</strong>, lahir di Grobogan, 23 Mei 2007. Berdomisili di Gubug, Kemiri. Memiliki latar belakang ketelitian tinggi dari pengalaman industri manufaktur serta keahlian pemrograman web modern (Frontend & Backend). Saya senang memecahkan masalah logika dan berkomitmen pada kualitas kerja yang presisi.
-</p>
-<div class="grid grid-cols-2 gap-3 pt-2">
-<div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
-<p class="text-[11px] font-mono text-zinc-500">Tempat, Tgl Lahir</p>
-<p class="text-xs sm:text-sm font-semibold mt-0.5">Grobogan, 23 Mei 2007</p>
-</div>
-<div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
-<p class="text-[11px] font-mono text-zinc-500">Alamat</p>
-<p class="text-xs sm:text-sm font-semibold mt-0.5">Gubug, Kemiri</p>
-</div>
-</div>
-</div>
-​<!-- Pendidikan & Sertifikasi -->
-<div class="md:col-span-5 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-<div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
-<i class="fa-solid fa-graduation-cap"></i>
-<span>Pendidikan & Pengalaman</span>
-</div>
-​<div class="space-y-4">
-<div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
-<span class="text-[11px] font-mono text-zinc-500">Pendidikan Formal (Lulus 2025)</span>
-<h3 class="text-sm font-bold">SMA Yasiha Gubug</h3>
-<p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Jurusan Ilmu Pengetahuan Alam (IPA). Memiliki dasar analisis ilmiah dan logika sistematis.</p>
-</div>
-​<div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
-<span class="text-[11px] font-mono text-zinc-500">Pengalaman Industri (Mei 2025 - Feb 2026)</span>
-<h3 class="text-sm font-bold">PT Golden Way Forestindo</h3>
-<p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Quality Control Triplek: Inspeksi kualitas lembaran kayu lapis, perbaikan cacat, dan laporan teknis produksi.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-​<!-- 3. TAB KEAHLIAN -->
-<section id="tab-keahlian" class="tab-panel w-full">
-<div class="max-w-4xl mx-auto space-y-6">
-<div class="text-center max-w-xl mx-auto space-y-1.5">
-<p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Keahlian & Kompetensi</p>
-<h2 class="text-2xl font-bold tracking-tight">Keahlian Teknis & Industri</h2>
-</div>
-​<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<!-- Keahlian Pemrograman & Web -->
-<div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-<div class="flex items-center gap-3">
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-<i class="fa-solid fa-laptop-code"></i>
-</span>
-<h3 class="font-bold text-sm">Web & Software Development</h3>
-</div>
-<ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-<li class="flex items-center gap-2.5"><i class="fa-brands fa-html5 w-4 text-center text-zinc-400"></i> HTML5, CSS3 & Tailwind CSS</li>
-<li class="flex items-center gap-2.5"><i class="fa-brands fa-js w-4 text-center text-zinc-400"></i> JavaScript (ES6+) & React.js Dasar</li>
-<li class="flex items-center gap-2.5"><i class="fa-brands fa-node-js w-4 text-center text-zinc-400"></i> Node.js, Express.js & RESTful API</li>
-<li class="flex items-center gap-2.5"><i class="fa-brands fa-php w-4 text-center text-zinc-400"></i> PHP, Laravel Dasar & MySQL</li>
-</ul>
-</div>
-​<!-- Keahlian Industri & QC -->
-<div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
-<div class="flex items-center gap-3">
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-<i class="fa-solid fa-clipboard-check"></i>
-</span>
-<h3 class="font-bold text-sm">Quality Control & Produksi Kayu</h3>
-</div>
-<ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-check w-4 text-center text-zinc-400"></i> Inspeksi & kontrol kualitas lembaran triplek</li>
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-wrench w-4 text-center text-zinc-400"></i> Perbaikan & penambalan cacat triplek</li>
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-palette w-4 text-center text-zinc-400"></i> Penyelarasan tekstur & warna permukaan kayu</li>
-<li class="flex items-center gap-2.5"><i class="fa-solid fa-file-pen w-4 text-center text-zinc-400"></i> Pencatatan & pelaporan teknis hasil produksi</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-​<!-- 4. TAB PROYEK -->
-<section id="tab-proyek" class="tab-panel w-full">
-<div class="max-w-4xl mx-auto space-y-6">
-<div class="text-center max-w-xl mx-auto space-y-1.5">
-<p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Karya Pilihan</p>
-<h2 class="text-2xl font-bold tracking-tight">Proyek Latihan & Portofolio</h2>
-</div>
-​<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-<!-- Project 1 -->
-<article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-<div class="space-y-3">
-<div class="flex items-center justify-between">
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-<i class="fa-solid fa-boxes-stacked"></i>
-</span>
-<span class="text-[11px] font-mono text-zinc-400">Full-Stack</span>
-</div>
-<h3 class="font-bold text-base">Sistem Inventaris & Kasir</h3>
-<p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-Aplikasi manajemen stok barang masuk/keluar, pencatatan transaksi penjualan, serta laporan stok otomatis berbasis web.
-</p>
-</div>
-<div class="space-y-3 pt-2">
-<div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">PHP</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">MySQL</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Tailwind</span>
-</div>
-</div>
-</article>
-​<!-- Project 2 -->
-<article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-<div class="space-y-3">
-<div class="flex items-center justify-between">
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-<i class="fa-solid fa-list-check"></i>
-</span>
-<span class="text-[11px] font-mono text-zinc-400">Web App</span>
-</div>
-<h3 class="font-bold text-base">TaskFlow Productivity</h3>
-<p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-Aplikasi pengelola tugas harian dengan filter prioritas, status progres, serta penyimpanan data lokal yang cepat dan responsif.
-</p>
-</div>
-<div class="space-y-3 pt-2">
-<div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">JavaScript</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">HTML5</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">CSS3</span>
-</div>
-</div>
-</article>
-​<!-- Project 3 -->
-<article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-<div class="space-y-3">
-<div class="flex items-center justify-between">
-<span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
-<i class="fa-solid fa-code-branch"></i>
-</span>
-<span class="text-[11px] font-mono text-zinc-400">REST API</span>
-</div>
-<h3 class="font-bold text-base">API Katalog & Autentikasi</h3>
-<p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-Layanan backend RESTful API dengan sistem login JWT, validasi input, dan operasi CRUD terstruktur untuk aplikasi klien.
-</p>
-</div>
-<div class="space-y-3 pt-2">
-<div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Node.js</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Express</span>
-<span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">REST API</span>
-</div>
-</div>
-</article>
-</div>
-</div>
-</section>
-​<!-- 5. TAB KONTAK -->
-<section id="tab-kontak" class="tab-panel w-full">
-<div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-<!-- Info Kontak, Tombol Gmail & WhatsApp -->
-<div class="lg:col-span-6 space-y-4">
-<p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Hubungi Saya</p>
-<h2 class="text-2xl font-bold tracking-tight">Mari Terhubung & Diskusi</h2>
-<p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-Saya terbuka untuk kesempatan kerja posisi <strong class="text-zinc-900 dark:text-white">Junior Programmer</strong>, magang, maupun proyek kolaborasi. Silakan hubungi saya langsung melalui Gmail atau WhatsApp.
-</p>
-​<div class="pt-1 space-y-3">
-<!-- Kartu Gmail -->
-<div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
-<div class="flex items-center gap-3 overflow-hidden">
-<i class="fa-regular fa-envelope text-zinc-500"></i>
-<span id="contact-email-display" class="text-xs sm:text-sm font-mono truncate" data-bind="emailText">ricodeveloperz@gmail.com</span>
-</div>
-<div class="flex items-center gap-1.5 shrink-0">
-<button onclick="openGmailCompose()" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity">
-Buka Gmail
-</button>
-<button onclick="copyEmail(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
-Salin
-</button>
-</div>
-</div>
-​<!-- Kartu WhatsApp -->
-<div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
-<div class="flex items-center gap-3 overflow-hidden">
-<i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
-<span id="contact-wa-display" class="text-xs sm:text-sm font-mono truncate" data-bind="whatsappText">+62 851-9964-6063</span>
-</div>
-<div class="flex items-center gap-1.5 shrink-0">
-<a id="contact-wa-link" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
-<i class="fa-brands fa-whatsapp text-xs"></i>
-<span>Chat WA</span>
-</a>
-<button onclick="copyWhatsApp(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
-Salin
-</button>
-</div>
-</div>
-​<div class="flex items-center gap-3 text-xs font-mono text-zinc-500 pt-1">
-<i class="fa-solid fa-location-dot"></i>
-<span data-bind="locationText">Gubug, Kemiri, Grobogan (Bersedia WFO / Remote)</span>
-</div>
-</div>
-</div>
-​<!-- Formulir Pesan Cepat Langsung ke Gmail -->
-<div class="lg:col-span-6">
-<form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
-<div>
-<label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Nama / Perusahaan</label>
-<input id="contact-sender-name" type="text" required placeholder="Contoh: Budi — HRD PT Teknologi Maju" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
-</div>
-<div>
-<label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Subjek Pesan</label>
-<input id="contact-subject" type="text" required placeholder="Contoh: Undangan Wawancara Junior Programmer" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
-</div>
-<div>
-<label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Pesan</label>
-<textarea id="contact-message" rows="3" required placeholder="Halo Rico, kami tertarik mengundang Anda untuk sesi wawancara..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"></textarea>
-</div>
-<button type="submit" class="w-full py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
-<i class="fa-regular fa-envelope text-xs"></i>
-<span>Kirim Lewat Gmail</span>
-</button>
-</form>
-</div>
-</div>
-</div>
-</section>
-​</main>
-​<!-- =================================================================
+
+  <!-- 1. TAB BERANDA (HERO + STATISTIK + MONITORING) -->
+  <section id="tab-beranda" class="tab-panel active w-full">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <!-- Hero Header -->
+      <div class="max-w-2xl mx-auto text-center space-y-4">
+        <!-- Availability Pill -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-charcoal/90 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="text-xs font-mono text-zinc-600 dark:text-zinc-300">Siap Bekerja • Junior Programmer &amp; QC</span>
+        </div>
+        
+        <!-- Hero Heading -->
+        <div class="space-y-2">
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Halo, Saya <span class="underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-8" data-bind="fullName">Rico Nur Rohman</span>.
+          </h1>
+          <p class="text-sm sm:text-base font-mono text-zinc-500 dark:text-zinc-400" data-bind="roleTitle">
+            Junior Web Developer &amp; Quality Control Specialist
+          </p>
+        </div>
+        
+        <!-- Concise Summary -->
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto">
+          Programmer pemula yang antusias membangun aplikasi web yang bersih, responsif, dan fungsional. Memiliki pengalaman industri manufaktur yang teliti serta siap berkontribusi dalam tim.
+        </p>
+        
+        <!-- Primary Action Buttons (Pop-up Lihat CV asli) -->
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-3">
+          <button onclick="openCVModal()" class="px-5 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-xs sm:text-sm shadow-lg shadow-zinc-900/10 dark:shadow-white/5 hover:opacity-90 active:scale-[0.98] transition-all flex items-center gap-2">
+            <i class="fa-regular fa-file-lines text-xs"></i>
+            <span>Lihat CV Resmi</span>
+          </button>
+          
+          <button onclick="switchTab('proyek')" class="px-5 py-2.5 rounded-2xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-charcoal hover:bg-zinc-100 dark:hover:bg-graphite font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <span>Lihat Proyek</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+        
+        <!-- Social, WhatsApp & Direct Gmail Links -->
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-4 sm:gap-5 text-zinc-500 dark:text-zinc-400 text-xs">
+          <a id="link-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
+            <i class="fa-brands fa-github text-sm"></i>
+            <span>GitHub</span>
+          </a>
+          <a id="link-instagram" href="https://instagram.com/koko_krunchye" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5">
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>@koko_krunchye</span>
+          </a>
+          <a id="link-whatsapp-home" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors flex items-center gap-1.5" title="Hubungi via WhatsApp">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>WhatsApp</span>
+          </a>
+          <button onclick="openGmailCompose()" class="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-1.5" title="Kirim Email via Gmail">
+            <i class="fa-regular fa-envelope text-sm"></i>
+            <span data-bind="emailText">ricodeveloperz@gmail.com</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- STATISTIK RINGKAS DEVELOPER -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-mono text-zinc-500">Proyek Utama</p>
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="3" data-stat-suffix="+">3+</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Full-Stack &amp; API</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+            <i class="fa-solid fa-folder-tree"></i>
+          </span>
+        </div>
+        
+        <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-mono text-zinc-500">Tech Stack</p>
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="12" data-stat-suffix="+">12+</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Bahasa &amp; Tools</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+            <i class="fa-solid fa-layer-group"></i>
+          </span>
+        </div>
+        
+        <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-mono text-zinc-500">Total Commit</p>
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums" data-stat-target="250" data-stat-suffix="+">250+</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Latihan &amp; Git</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 text-xs">
+            <i class="fa-solid fa-code-commit"></i>
+          </span>
+        </div>
+        
+        <div class="p-4 rounded-2xl bg-white/90 dark:bg-charcoal/90 border border-zinc-200/80 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-mono text-zinc-500">Kesiapan Kerja</p>
+            <p class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5 tabular-nums text-emerald-600 dark:text-emerald-400" data-stat-target="100" data-stat-suffix="%">100%</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">WFO / Remote</p>
+          </div>
+          <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-bolt"></i>
+          </span>
+        </div>
+      </div>
+      
+      <!-- LIVE SYSTEM & PORTFOLIO MONITORING PANEL -->
+      <div class="p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-charcoal/95 border border-zinc-200/80 dark:border-zinc-800 shadow-sm space-y-4">
+        <!-- Top Header -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200/70 dark:border-zinc-800">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-obsidian flex items-center justify-center text-xs">
+              <i class="fa-solid fa-wave-square"></i>
+            </span>
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider">System &amp; Portfolio Monitoring</h2>
+              <p class="text-[10px] font-mono text-zinc-500">Realtime Telemetry &amp; Availability Status</p>
+            </div>
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <div class="monitor-wave flex items-end gap-0.5 h-3" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+              ALL SYSTEMS ONLINE
+            </span>
+          </div>
+        </div>
+        
+        <!-- Monitoring Telemetry Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Render FPS -->
+          <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>Render Frame</span>
+              <i class="fa-solid fa-gauge-high text-[10px]"></i>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm sm:text-base font-mono font-bold tabular-nums"><span id="monitor-fps">60</span> FPS</span>
+              <span id="monitor-fps-label" class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Optimal</span>
+            </div>
+            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+              <div id="monitor-fps-bar" class="h-full w-full bg-emerald-500 rounded-full transition-all duration-300"></div>
+            </div>
+          </div>
+          
+          <!-- Session Uptime -->
+          <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>Session Uptime</span>
+              <i class="fa-regular fa-clock text-[10px]"></i>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span id="monitor-uptime" class="text-sm sm:text-base font-mono font-bold tabular-nums">00m 00s</span>
+              <span class="text-[10px] font-mono text-zinc-400">Live</span>
+            </div>
+            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+              <div class="h-full w-4/5 bg-zinc-800 dark:bg-zinc-300 rounded-full"></div>
+            </div>
+          </div>
+          
+          <!-- Load Latency -->
+          <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>UI Latency</span>
+              <i class="fa-solid fa-signal text-[10px]"></i>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span id="monitor-latency" class="text-sm sm:text-base font-mono font-bold tabular-nums">12 ms</span>
+              <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Low Ping</span>
+            </div>
+            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+              <div class="h-full w-11/12 bg-emerald-500 rounded-full"></div>
+            </div>
+          </div>
+          
+          <!-- Contact Gateway Status -->
+          <div class="p-3 rounded-2xl bg-zinc-50 dark:bg-graphite/80 border border-zinc-200/60 dark:border-zinc-700/60 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>Saluran Kontak</span>
+              <i class="fa-solid fa-satellite-dish text-[10px]"></i>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm sm:text-base font-mono font-bold">WA &amp; Gmail</span>
+              <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400">Aktif</span>
+            </div>
+            <div class="w-full h-1 bg-zinc-200 dark:bg-zinc-700 rounded-full overflow-hidden">
+              <div class="h-full w-full bg-emerald-500 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Live Console Telemetry Footer -->
+        <div class="px-3 py-2 rounded-xl bg-zinc-100/90 dark:bg-obsidian/80 border border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+          <span id="monitor-log" class="truncate">&gt; [MONITOR] Sistem aktif • Viewport siap • Zona waktu: WIB (UTC+7)</span>
+          <span class="shrink-0 text-[10px] text-zinc-400 hidden sm:inline">v2.5-live</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TAB TENTANG -->
+  <section id="tab-tentang" class="tab-panel w-full">
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Profil Singkat -->
+      <div class="md:col-span-7 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
+        <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
+          <i class="fa-regular fa-id-badge"></i>
+          <span>Tentang Saya</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Fokus pada Solusi Praktis &amp; Etos Kerja Tinggi</h2>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Saya <strong class="text-zinc-900 dark:text-white">Rico Nur Rohman</strong>, lahir di Grobogan, 23 Mei 2007. Berdomisili di Gubug, Kemiri. Memiliki latar belakang ketelitian tinggi dari pengalaman industri manufaktur serta keahlian pemrograman web modern (Frontend &amp; Backend). Saya senang memecahkan masalah logika dan berkomitmen pada kualitas kerja yang presisi.
+        </p>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
+            <p class="text-[11px] font-mono text-zinc-500">Tempat, Tgl Lahir</p>
+            <p class="text-xs sm:text-sm font-semibold mt-0.5">Grobogan, 23 Mei 2007</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-zinc-50 dark:bg-graphite border border-zinc-200/60 dark:border-zinc-700/60">
+            <p class="text-[11px] font-mono text-zinc-500">Alamat</p>
+            <p class="text-xs sm:text-sm font-semibold mt-0.5">Gubug, Kemiri</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pendidikan & Sertifikasi -->
+      <div class="md:col-span-5 p-6 sm:p-7 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
+        <div class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-zinc-500">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>Pendidikan &amp; Pengalaman</span>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+            <span class="text-[11px] font-mono text-zinc-500">Pendidikan Formal (Lulus 2025)</span>
+            <h3 class="text-sm font-bold">SMA Yasiha Gubug</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Jurusan Ilmu Pengetahuan Alam (IPA). Memiliki dasar analisis ilmiah dan logika sistematis.</p>
+          </div>
+          
+          <div class="relative pl-4 border-l-2 border-zinc-300 dark:border-zinc-700">
+            <span class="text-[11px] font-mono text-zinc-500">Pengalaman Industri (Mei 2025 - Feb 2026)</span>
+            <h3 class="text-sm font-bold">PT Golden Way Forestindo</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1">Quality Control Triplek: Inspeksi kualitas lembaran kayu lapis, perbaikan cacat, dan laporan teknis produksi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TAB KEAHLIAN -->
+  <section id="tab-keahlian" class="tab-panel w-full">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-1.5">
+        <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Keahlian &amp; Kompetensi</p>
+        <h2 class="text-2xl font-bold tracking-tight">Keahlian Teknis &amp; Industri</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Keahlian Pemrograman & Web -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+              <i class="fa-solid fa-laptop-code"></i>
+            </span>
+            <h3 class="font-bold text-sm">Web &amp; Software Development</h3>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
+            <li class="flex items-center gap-2.5"><i class="fa-brands fa-html5 w-4 text-center text-zinc-400"></i> HTML5, CSS3 &amp; Tailwind CSS</li>
+            <li class="flex items-center gap-2.5"><i class="fa-brands fa-js w-4 text-center text-zinc-400"></i> JavaScript (ES6+) &amp; React.js Dasar</li>
+            <li class="flex items-center gap-2.5"><i class="fa-brands fa-node-js w-4 text-center text-zinc-400"></i> Node.js, Express.js &amp; RESTful API</li>
+            <li class="flex items-center gap-2.5"><i class="fa-brands fa-php w-4 text-center text-zinc-400"></i> PHP, Laravel Dasar &amp; MySQL</li>
+          </ul>
+        </div>
+        
+        <!-- Keahlian Industri & QC -->
+        <div class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 space-y-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </span>
+            <h3 class="font-bold text-sm">Quality Control &amp; Produksi Kayu</h3>
+          </div>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-check w-4 text-center text-zinc-400"></i> Inspeksi &amp; kontrol kualitas lembaran triplek</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-wrench w-4 text-center text-zinc-400"></i> Perbaikan &amp; penambalan cacat triplek</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-palette w-4 text-center text-zinc-400"></i> Penyelarasan tekstur &amp; warna permukaan kayu</li>
+            <li class="flex items-center gap-2.5"><i class="fa-solid fa-file-pen w-4 text-center text-zinc-400"></i> Pencatatan &amp; pelaporan teknis hasil produksi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TAB PROYEK -->
+  <section id="tab-proyek" class="tab-panel w-full">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-1.5">
+        <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Karya Pilihan</p>
+        <h2 class="text-2xl font-bold tracking-tight">Proyek Latihan &amp; Portofolio</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Project 1 -->
+        <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+                <i class="fa-solid fa-boxes-stacked"></i>
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400">Full-Stack</span>
+            </div>
+            <h3 class="font-bold text-base">Sistem Inventaris &amp; Kasir</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Aplikasi manajemen stok barang masuk/keluar, pencatatan transaksi penjualan, serta laporan stok otomatis berbasis web.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">PHP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">MySQL</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Tailwind</span>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Project 2 -->
+        <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+                <i class="fa-solid fa-list-check"></i>
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400">Web App</span>
+            </div>
+            <h3 class="font-bold text-base">TaskFlow Productivity</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Aplikasi pengelola tugas harian dengan filter prioritas, status progres, serta penyimpanan data lokal yang cepat dan responsif.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">HTML5</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">CSS3</span>
+            </div>
+          </div>
+        </article>
+        
+        <!-- Project 3 -->
+        <article class="p-6 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between space-y-4 shadow-sm hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-graphite flex items-center justify-center text-sm">
+                <i class="fa-solid fa-code-branch"></i>
+              </span>
+              <span class="text-[11px] font-mono text-zinc-400">REST API</span>
+            </div>
+            <h3 class="font-bold text-base">API Katalog &amp; Autentikasi</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Layanan backend RESTful API dengan sistem login JWT, validasi input, dan operasi CRUD terstruktur untuk aplikasi klien.
+            </p>
+          </div>
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Node.js</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">Express</span>
+              <span class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-graphite">REST API</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. TAB KONTAK -->
+  <section id="tab-kontak" class="tab-panel w-full">
+    <div class="max-w-4xl mx-auto p-6 sm:p-8 rounded-3xl bg-white dark:bg-charcoal border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Info Kontak, Tombol Gmail & WhatsApp -->
+        <div class="lg:col-span-6 space-y-4">
+          <p class="text-xs font-mono uppercase tracking-widest text-zinc-500">Hubungi Saya</p>
+          <h2 class="text-2xl font-bold tracking-tight">Mari Terhubung &amp; Diskusi</h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Saya terbuka untuk kesempatan kerja posisi <strong class="text-zinc-900 dark:text-white">Junior Programmer</strong>, magang, maupun proyek kolaborasi. Silakan hubungi saya langsung melalui Gmail atau WhatsApp.
+          </p>
+          
+          <div class="pt-1 space-y-3">
+            <!-- Kartu Gmail -->
+            <div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
+              <div class="flex items-center gap-3 overflow-hidden">
+                <i class="fa-regular fa-envelope text-zinc-500"></i>
+                <span id="contact-email-display" class="text-xs sm:text-sm font-mono truncate" data-bind="emailText">ricodeveloperz@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openGmailCompose()" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity">
+                  Buka Gmail
+                </button>
+                <button onclick="copyEmail(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+                  Salin
+                </button>
+              </div>
+            </div>
+            
+            <!-- Kartu WhatsApp -->
+            <div class="flex flex-wrap items-center justify-between p-3.5 rounded-2xl bg-zinc-100 dark:bg-graphite border border-zinc-200 dark:border-zinc-700 gap-2">
+              <div class="flex items-center gap-3 overflow-hidden">
+                <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
+                <span id="contact-wa-display" class="text-xs sm:text-sm font-mono truncate" data-bind="whatsappText">+62 851-9964-6063</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a id="contact-wa-link" href="https://wa.me/6285199646063" target="_blank" rel="noopener noreferrer" onclick="showToast('Membuka WhatsApp...')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors inline-flex items-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp text-xs"></i>
+                  <span>Chat WA</span>
+                </a>
+                <button onclick="copyWhatsApp(event)" class="px-3 py-1.5 rounded-xl border border-zinc-300 dark:border-zinc-600 text-xs font-semibold hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+                  Salin
+                </button>
+              </div>
+            </div>
+            
+            <div class="flex items-center gap-3 text-xs font-mono text-zinc-500 pt-1">
+              <i class="fa-solid fa-location-dot"></i>
+              <span data-bind="locationText">Gubug, Kemiri, Grobogan (Bersedia WFO / Remote)</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Formulir Pesan Cepat Langsung ke Gmail -->
+        <div class="lg:col-span-6">
+          <form onsubmit="handleContactSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Nama / Perusahaan</label>
+              <input id="contact-sender-name" type="text" required placeholder="Contoh: Budi — HRD PT Teknologi Maju" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Subjek Pesan</label>
+              <input id="contact-subject" type="text" required placeholder="Contoh: Undangan Wawancara Junior Programmer" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Pesan</label>
+              <textarea id="contact-message" rows="3" required placeholder="Halo Rico, kami tertarik mengundang Anda untuk sesi wawancara..." class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-obsidian text-sm focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian font-semibold text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+              <i class="fa-regular fa-envelope text-xs"></i>
+              <span>Kirim Lewat Gmail</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =================================================================
 INTERACTIVE MOVING CHIBI COMPANION (BOTTOM STAGE — EXPANDED BOX)
 ================================================================= -->
 <div id="chibi-stage" class="fixed bottom-0 left-0 right-0 h-52 pointer-events-none z-30 overflow-visible">
-<!-- Subtle Ground Line -->
-<div class="absolute bottom-2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-800 to-transparent"></div>
-​<!-- Walker Wrapper -->
-<div id="chibi-walker" onclick="interactWithChibi()" title="Klik karakter atau gunakan tombol panah & spasi!" class="pointer-events-auto cursor-pointer select-none" style="position: absolute; bottom: 4px; left: 80px; width: 76px; height: 92px;">
-<!-- Speech Bubble -->
-<div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian border border-zinc-700/40 dark:border-zinc-200 text-xs font-medium shadow-lg">
-Halo! Selamat datang 👋
+  <!-- Subtle Ground Line -->
+  <div class="absolute bottom-2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-zinc-300 dark:via-zinc-800 to-transparent"></div>
+  
+  <!-- Walker Wrapper -->
+  <div id="chibi-walker" onclick="interactWithChibi()" title="Klik karakter atau gunakan tombol panah & spasi!" class="pointer-events-auto cursor-pointer select-none" style="position: absolute; bottom: 4px; left: 80px; width: 76px; height: 92px;">
+    <!-- Speech Bubble -->
+    <div id="chibi-bubble" class="opacity-0 scale-95 transition-all duration-200 pointer-events-none absolute -top-11 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap px-3.5 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian border border-zinc-700/40 dark:border-zinc-200 text-xs font-medium shadow-lg">
+      Halo! Selamat datang 👋
+    </div>
+    
+    <!-- Chibi Character SVG -->
+    <div id="chibi-flip" class="w-full h-full transition-transform duration-150">
+      <svg id="chibi-svg" viewBox="0 0 100 110" class="w-full h-full chibi-body-idle overflow-visible">
+        <!-- Ground Shadow -->
+        <ellipse cx="50" cy="105" rx="22" ry="4" fill="rgba(0,0,0,0.22)" />
+        
+        <!-- Left Leg & Sneaker -->
+        <g class="leg-left">
+          <rect x="38" y="74" width="10" height="22" rx="4" fill="#18181b" />
+          <rect x="36" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
+          <path d="M35 94 H50 C52 94 53 96 53 99 H35 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+          <line x1="36" y1="97" x2="52" y2="97" stroke="#18181b" stroke-width="1.5" />
+        </g>
+        
+        <!-- Right Leg & Sneaker -->
+        <g class="leg-right">
+          <rect x="52" y="74" width="10" height="22" rx="4" fill="#18181b" />
+          <rect x="60" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
+          <path d="M50 94 H65 C67 94 68 96 68 99 H50 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
+          <line x1="51" y1="97" x2="67" y2="97" stroke="#18181b" stroke-width="1.5" />
+        </g>
+        
+        <!-- Left Arm -->
+        <g class="arm-left">
+          <rect x="27" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
+          <line x1="29" y1="56" x2="29" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="31.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
+        </g>
+        
+        <!-- Hoodie Torso -->
+        <path d="M33 52 C33 49 67 49 67 52 L69 76 C69 78 31 78 31 76 Z" fill="#18181b" stroke="#09090b" stroke-width="1.5" />
+        <!-- White Inner Shirt -->
+        <path d="M46 51 L54 51 L52 76 L48 76 Z" fill="#ffffff" />
+        <!-- Hoodie Monogram 'R' -->
+        <text x="58" y="64" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="8.5">R</text>
+        
+        <!-- Right Arm -->
+        <g class="arm-right">
+          <rect x="64" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
+          <line x1="71" y1="56" x2="71" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="68.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
+        </g>
+        
+        <!-- Chibi Head -->
+        <g>
+          <!-- Face Base -->
+          <rect x="27" y="16" width="46" height="36" rx="17" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+          
+          <!-- Expressive Chibi Eyes -->
+          <g class="chibi-eye">
+            <ellipse cx="40" cy="36" rx="4.2" ry="5" fill="#09090b" />
+            <circle cx="38.8" cy="34.2" r="1.4" fill="#ffffff" />
+          </g>
+          <g class="chibi-eye">
+            <ellipse cx="60" cy="36" rx="4.2" ry="5" fill="#09090b" />
+            <circle cx="58.8" cy="34.2" r="1.4" fill="#ffffff" />
+          </g>
+          
+          <!-- Subtle Blush -->
+          <ellipse cx="34" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
+          <ellipse cx="66" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
+          
+          <!-- Cool Slight Smile -->
+          <path d="M47 43 Q50 45.5 53 43" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" />
+          
+          <!-- Spiky Layered Black Chibi Hair -->
+          <path d="M23 31 C21 18 31 7 50 7 C69 7 79 18 77 31 L73 25 L68 31 L62 22 L55 30 L50 21 L44 30 L38 22 L32 30 L27 25 Z" fill="#09090b" />
+          <!-- Top Hair Tufts -->
+          <path d="M42 8 L46 2 L51 8 L57 3 L59 9 Z" fill="#09090b" />
+        </g>
+      </svg>
+    </div>
+  </div>
+  
+  <!-- Compact Mini Controls (Bottom Right) -->
+  <div class="pointer-events-auto fixed bottom-3 right-3 sm:right-5 flex items-center gap-1 bg-white/85 dark:bg-charcoal/85 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 px-2 py-1 rounded-xl shadow-sm text-[11px] text-zinc-500">
+    <button onclick="nudgeWalker(-1)" title="Gerak Kiri (Panah Kiri)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
+      <i class="fa-solid fa-chevron-left text-[10px]"></i>
+    </button>
+    <button onclick="walkerJump()" title="Lompat (Spasi)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
+      <i class="fa-solid fa-arrow-up text-[10px]"></i>
+    </button>
+    <button onclick="nudgeWalker(1)" title="Gerak Kanan (Panah Kanan)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
+      <i class="fa-solid fa-chevron-right text-[10px]"></i>
+    </button>
+  </div>
 </div>
-​<!-- Chibi Character SVG -->
-<div id="chibi-flip" class="w-full h-full transition-transform duration-150">
-<svg id="chibi-svg" viewBox="0 0 100 110" class="w-full h-full chibi-body-idle overflow-visible">
-<!-- Ground Shadow -->
-<ellipse cx="50" cy="105" rx="22" ry="4" fill="rgba(0,0,0,0.22)" />
-​<!-- Left Leg & Sneaker -->
-<g class="leg-left">
-<rect x="38" y="74" width="10" height="22" rx="4" fill="#18181b" />
-<rect x="36" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
-<path d="M35 94 H50 C52 94 53 96 53 99 H35 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
-<line x1="36" y1="97" x2="52" y2="97" stroke="#18181b" stroke-width="1.5" />
-</g>
-​<!-- Right Leg & Sneaker -->
-<g class="leg-right">
-<rect x="52" y="74" width="10" height="22" rx="4" fill="#18181b" />
-<rect x="60" y="83" width="4" height="7" rx="1.5" fill="#27272a" />
-<path d="M50 94 H65 C67 94 68 96 68 99 H50 Z" fill="#ffffff" stroke="#18181b" stroke-width="1.8" />
-<line x1="51" y1="97" x2="67" y2="97" stroke="#18181b" stroke-width="1.5" />
-</g>
-​<!-- Left Arm -->
-<g class="arm-left">
-<rect x="27" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
-<line x1="29" y1="56" x2="29" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
-<circle cx="31.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
-</g>
-​<!-- Hoodie Torso -->
-<path d="M33 52 C33 49 67 49 67 52 L69 76 C69 78 31 78 31 76 Z" fill="#18181b" stroke="#09090b" stroke-width="1.5" />
-<!-- White Inner Shirt -->
-<path d="M46 51 L54 51 L52 76 L48 76 Z" fill="#ffffff" />
-<!-- Hoodie Monogram 'R' -->
-<text x="58" y="64" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="8.5">R</text>
-​<!-- Right Arm -->
-<g class="arm-right">
-<rect x="64" y="53" width="9" height="21" rx="4.5" fill="#18181b" />
-<line x1="71" y1="56" x2="71" y2="70" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" />
-<circle cx="68.5" cy="75" r="3.5" fill="#f8fafc" stroke="#18181b" stroke-width="1.5" />
-</g>
-​<!-- Chibi Head -->
-<g>
-<!-- Face Base -->
-<rect x="27" y="16" width="46" height="36" rx="17" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
-​<!-- Expressive Chibi Eyes -->
-<g class="chibi-eye">
-<ellipse cx="40" cy="36" rx="4.2" ry="5" fill="#09090b" />
-<circle cx="38.8" cy="34.2" r="1.4" fill="#ffffff" />
-</g>
-<g class="chibi-eye">
-<ellipse cx="60" cy="36" rx="4.2" ry="5" fill="#09090b" />
-<circle cx="58.8" cy="34.2" r="1.4" fill="#ffffff" />
-</g>
-​<!-- Subtle Blush -->
-<ellipse cx="34" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
-<ellipse cx="66" cy="41" rx="2.5" ry="1.2" fill="#fca5a5" opacity="0.55" />
-​<!-- Cool Slight Smile -->
-<path d="M47 43 Q50 45.5 53 43" fill="none" stroke="#18181b" stroke-width="1.8" stroke-linecap="round" />
-​<!-- Spiky Layered Black Chibi Hair -->
-<path d="M23 31 C21 18 31 7 50 7 C69 7 79 18 77 31 L73 25 L68 31 L62 22 L55 30 L50 21 L44 30 L38 22 L32 30 L27 25 Z" fill="#09090b" />
-<!-- Top Hair Tufts -->
-<path d="M42 8 L46 2 L51 8 L57 3 L59 9 Z" fill="#09090b" />
-</g>
-</svg>
-</div>
-</div>
-​<!-- Compact Mini Controls (Bottom Right) -->
-<div class="pointer-events-auto fixed bottom-3 right-3 sm:right-5 flex items-center gap-1 bg-white/85 dark:bg-charcoal/85 backdrop-blur-md border border-zinc-200/80 dark:border-zinc-800 px-2 py-1 rounded-xl shadow-sm text-[11px] text-zinc-500">
-<button onclick="nudgeWalker(-1)" title="Gerak Kiri (Panah Kiri)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-<i class="fa-solid fa-chevron-left text-[10px]"></i>
-</button>
-<button onclick="walkerJump()" title="Lompat (Spasi)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-<i class="fa-solid fa-arrow-up text-[10px]"></i>
-</button>
-<button onclick="nudgeWalker(1)" title="Gerak Kanan (Panah Kanan)" class="w-6 h-6 rounded-lg hover:bg-zinc-100 dark:hover:bg-graphite flex items-center justify-center transition-colors">
-<i class="fa-solid fa-chevron-right text-[10px]"></i>
-</button>
-</div>
-</div>
-​<!-- =================================================================
+
+<!-- =================================================================
 POP-UP CV PREVIEW MODAL (SESUAI DOKUMEN CV ASLI)
 ================================================================= -->
 <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" onclick="handleCVModalBackdrop(event)" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-<div class="modal-card-animate w-full max-w-3xl max-h-[90vh] rounded-3xl bg-white dark:bg-charcoal border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden">
-<!-- Modal Header & Toolbar -->
-<div class="px-4 sm:px-6 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 bg-zinc-50 dark:bg-obsidian/80 shrink-0">
-<div class="flex items-center gap-2.5 overflow-hidden">
-<span class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian flex items-center justify-center text-xs shrink-0">
-<i class="fa-regular fa-file-lines"></i>
-</span>
-<div class="truncate">
-<h3 id="cv-modal-title" class="text-xs sm:text-sm font-bold truncate">Curriculum Vitae — Rico Nur Rohman</h3>
-<p class="text-[10px] font-mono text-zinc-500">Pratinjau Dokumen Asli</p>
+  <div class="modal-card-animate w-full max-w-3xl max-h-[90vh] rounded-3xl bg-white dark:bg-charcoal border border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col overflow-hidden">
+    <!-- Modal Header & Toolbar -->
+    <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 bg-zinc-50 dark:bg-obsidian/80 shrink-0">
+      <div class="flex items-center gap-2.5 overflow-hidden">
+        <span class="w-8 h-8 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian flex items-center justify-center text-xs shrink-0">
+          <i class="fa-regular fa-file-lines"></i>
+        </span>
+        <div class="truncate">
+          <h3 id="cv-modal-title" class="text-xs sm:text-sm font-bold truncate">Curriculum Vitae — Rico Nur Rohman</h3>
+          <p class="text-[10px] font-mono text-zinc-500">Pratinjau Dokumen Asli</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="downloadCV()" title="Simpan sebagai PDF" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+          <i class="fa-solid fa-download text-[11px]"></i>
+          <span class="hidden sm:inline">Simpan PDF</span>
+        </button>
+        <button onclick="closeCVModal()" aria-label="Tutup Pop-up CV" class="w-8 h-8 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Modal Body (Dokumen CV Sesuai Data Asli) -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-7 bg-zinc-100/70 dark:bg-obsidian/50">
+      <div id="cv-pdf-frame-wrapper" class="hidden mb-4 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white">
+        <iframe id="cv-pdf-iframe" class="w-full h-[65vh]" title="Pratinjau PDF CV"></iframe>
+      </div>
+      
+      <!-- Lembar CV Resmi -->
+      <div id="cv-sheet-preview" class="max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-white text-zinc-900 shadow-sm border border-zinc-200/90 space-y-6 font-sans">
+        <!-- Header CV -->
+        <div class="border-b-2 border-zinc-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-zinc-900" data-bind="fullName">Rico Nur Rohman</h2>
+            <p class="text-sm font-semibold text-zinc-600 mt-0.5">Junior Programmer &amp; Quality Control Specialist</p>
+          </div>
+          <div class="text-xs text-zinc-600 space-y-1 sm:text-right font-mono">
+            <p><i class="fa-regular fa-envelope mr-1.5 text-zinc-400"></i><span data-bind="emailText">ricodeveloperz@gmail.com</span></p>
+            <p><i class="fa-brands fa-whatsapp mr-1.5 text-emerald-600"></i><span data-bind="whatsappText">+62 851-9964-6063</span></p>
+            <p><i class="fa-brands fa-instagram mr-1.5 text-pink-600"></i>@koko_krunchye</p>
+            <p><i class="fa-solid fa-location-dot mr-1.5 text-zinc-400"></i>Gubug, Kemiri, Grobogan</p>
+          </div>
+        </div>
+        
+        <!-- Data Pribadi -->
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Data Pribadi</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200">
+            <p><strong>Nama:</strong> Rico Nur Rohman</p>
+            <p><strong>Tempat, Tanggal Lahir:</strong> Grobogan, 23 Mei 2007</p>
+            <p><strong>Alamat:</strong> Gubug, Kemiri</p>
+            <p><strong>Sosial Media:</strong> Instagram @koko_krunchye</p>
+          </div>
+        </div>
+        
+        <!-- Pendidikan -->
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Pendidikan</h3>
+          <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm text-zinc-700">
+            <p class="font-bold text-zinc-900">SMA Yasiha Gubug — Jurusan Ilmu Pengetahuan Alam (IPA)</p>
+            <p class="text-xs text-zinc-600 mt-0.5">Lulus Tahun 2025</p>
+          </div>
+        </div>
+        
+        <!-- Keahlian -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Keahlian (Kompetensi Industri &amp; Web)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700">
+            <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+              <p class="font-bold text-zinc-900">Quality Control Kayu Lapis</p>
+              <ul class="list-disc list-inside text-zinc-600 space-y-0.5">
+                <li>Inspeksi &amp; kontrol kualitas lembaran triplek</li>
+                <li>Perbaikan &amp; penambalan cacat triplek</li>
+                <li>Penyelarasan tekstur &amp; warna permukaan kayu</li>
+                <li>Pencatatan &amp; pelaporan teknis hasil produksi</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
+              <p class="font-bold text-zinc-900">Web &amp; Software Development</p>
+              <ul class="list-disc list-inside text-zinc-600 space-y-0.5">
+                <li>HTML5, CSS3, Tailwind CSS, JavaScript</li>
+                <li>PHP, Laravel Dasar, MySQL, REST API</li>
+                <li>Node.js, Express.js, Git &amp; GitHub</li>
+                <li>VS Code, Linux CLI, Vercel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Pengalaman Kerja -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Pengalaman Kerja</h3>
+          <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2 text-xs sm:text-sm text-zinc-700">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="font-bold text-zinc-900">PT Golden Way Forestindo</h4>
+              <span class="text-[11px] font-mono text-zinc-500">Mei 2025 - Februari 2026</span>
+            </div>
+            <ul class="list-disc list-inside text-xs text-zinc-600 space-y-1">
+              <li>Melakukan pemeriksaan dan perbaikan dasar pada Triplek.</li>
+              <li>Membuat pola mata pada bagian lembaran triplek yang berlubang atau berbeda warna. (Revisi)</li>
+              <li>Memberikan laporan teknis kepada atasan.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-</div>
-​<div class="flex items-center gap-2 shrink-0">
-<button onclick="downloadCV()" title="Simpan sebagai PDF" class="px-3 py-1.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-1.5">
-<i class="fa-solid fa-download text-[11px]"></i>
-<span class="hidden sm:inline">Simpan PDF</span>
-</button>
-<button onclick="closeCVModal()" aria-label="Tutup Pop-up CV" class="w-8 h-8 rounded-xl border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-graphite flex items-center justify-center text-zinc-600 dark:text-zinc-300 transition-colors">
-<i class="fa-solid fa-xmark text-sm"></i>
-</button>
-</div>
-</div>
-​<!-- Modal Body (Dokumen CV Sesuai Data Asli) -->
-<div class="flex-1 overflow-y-auto p-4 sm:p-7 bg-zinc-100/70 dark:bg-obsidian/50">
-<div id="cv-pdf-frame-wrapper" class="hidden mb-4 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white">
-<iframe id="cv-pdf-iframe" class="w-full h-[65vh]" title="Pratinjau PDF CV"></iframe>
-</div>
-​<!-- Lembar CV Resmi -->
-<div id="cv-sheet-preview" class="max-w-2xl mx-auto p-6 sm:p-8 rounded-2xl bg-white text-zinc-900 shadow-sm border border-zinc-200/90 space-y-6 font-sans">
-<!-- Header CV -->
-<div class="border-b-2 border-zinc-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-<div>
-<h2 class="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight text-zinc-900" data-bind="fullName">Rico Nur Rohman</h2>
-<p class="text-sm font-semibold text-zinc-600 mt-0.5">Junior Programmer & Quality Control Specialist</p>
-</div>
-<div class="text-xs text-zinc-600 space-y-1 sm:text-right font-mono">
-<p><i class="fa-regular fa-envelope mr-1.5 text-zinc-400"></i><span data-bind="emailText">ricodeveloperz@gmail.com</span></p>
-<p><i class="fa-brands fa-whatsapp mr-1.5 text-emerald-600"></i><span data-bind="whatsappText">+62 851-9964-6063</span></p>
-<p><i class="fa-brands fa-instagram mr-1.5 text-pink-600"></i>@koko_krunchye</p>
-<p><i class="fa-solid fa-location-dot mr-1.5 text-zinc-400"></i>Gubug, Kemiri, Grobogan</p>
-</div>
-</div>
-​<!-- Data Pribadi -->
-<div class="space-y-1.5">
-<h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Data Pribadi</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700 bg-zinc-50 p-3 rounded-xl border border-zinc-200">
-<p><strong>Nama:</strong> Rico Nur Rohman</p>
-<p><strong>Tempat, Tanggal Lahir:</strong> Grobogan, 23 Mei 2007</p>
-<p><strong>Alamat:</strong> Gubug, Kemiri</p>
-<p><strong>Sosial Media:</strong> Instagram @koko_krunchye</p>
-</div>
-</div>
-​<!-- Pendidikan -->
-<div class="space-y-1.5">
-<h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Pendidikan</h3>
-<div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs sm:text-sm text-zinc-700">
-<p class="font-bold text-zinc-900">SMA Yasiha Gubug — Jurusan Ilmu Pengetahuan Alam (IPA)</p>
-<p class="text-xs text-zinc-600 mt-0.5">Lulus Tahun 2025</p>
-</div>
-</div>
-​<!-- Keahlian -->
-<div class="space-y-2">
-<h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Keahlian (Kompetensi Industri & Web)</h3>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-700">
-<div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
-<p class="font-bold text-zinc-900">Quality Control Kayu Lapis</p>
-<ul class="list-disc list-inside text-zinc-600 space-y-0.5">
-<li>Inspeksi & kontrol kualitas lembaran triplek</li>
-<li>Perbaikan & penambalan cacat triplek</li>
-<li>Penyelarasan tekstur & warna permukaan kayu</li>
-<li>Pencatatan & pelaporan teknis hasil produksi</li>
-</ul>
-</div>
-<div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 space-y-1">
-<p class="font-bold text-zinc-900">Web & Software Development</p>
-<ul class="list-disc list-inside text-zinc-600 space-y-0.5">
-<li>HTML5, CSS3, Tailwind CSS, JavaScript</li>
-<li>PHP, Laravel Dasar, MySQL, REST API</li>
-<li>Node.js, Express.js, Git & GitHub</li>
-<li>VS Code, Linux CLI, Vercel</li>
-</ul>
-</div>
-</div>
-</div>
-​<!-- Pengalaman Kerja -->
-<div class="space-y-2">
-<h3 class="text-xs font-bold uppercase tracking-widest text-zinc-500">Pengalaman Kerja</h3>
-<div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2 text-xs sm:text-sm text-zinc-700">
-<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-<h4 class="font-bold text-zinc-900">PT Golden Way Forestindo</h4>
-<span class="text-[11px] font-mono text-zinc-500">Mei 2025 - Februari 2026</span>
-</div>
-<ul class="list-disc list-inside text-xs text-zinc-600 space-y-1">
-<li>Melakukan pemeriksaan dan perbaikan dasar pada Triplek.</li>
-<li>Membuat pola mata pada bagian lembaran triplek yang berlubang atau berbeda warna. (Revisi)</li>
-<li>Memberikan laporan teknis kepada atasan.</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-​<!-- =================================================================
+
+<!-- =================================================================
 TOAST NOTIFICATION
 ================================================================= -->
 <div id="toast" class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300 px-4 py-2.5 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-obsidian text-xs font-semibold shadow-xl flex items-center gap-2">
-<i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
-<span id="toast-message">Notifikasi</span>
+  <i class="fa-solid fa-circle-check text-emerald-400 dark:text-emerald-600"></i>
+  <span id="toast-message">Notifikasi</span>
 </div>
-​<!-- =================================================================
+
+<!-- =================================================================
 HIDDEN ATS-FRIENDLY CV FALLBACK TEMPLATE (FOR PDF EXPORT)
 ================================================================= -->
 <div id="cv-export-container" class="hidden fixed inset-0 z-[100] bg-white text-zinc-900 overflow-auto p-8">
-<div id="cv-document" class="max-w-2xl mx-auto space-y-5 font-sans text-zinc-900">
-<div class="border-b-2 border-zinc-900 pb-4">
-<h1 class="text-2xl font-extrabold uppercase tracking-tight">Rico Nur Rohman</h1>
-<p class="text-sm font-semibold text-zinc-600">Curriculum Vitae</p>
-<div class="flex flex-wrap gap-4 text-xs text-zinc-600 mt-2">
-<span>Grobogan, 23 Mei 2007</span>
-<span>•</span>
-<span>Gubug, Kemiri</span>
-<span>•</span>
-<span>ricodeveloperz@gmail.com</span>
+  <div id="cv-document" class="max-w-2xl mx-auto space-y-5 font-sans text-zinc-900">
+    <div class="border-b-2 border-zinc-900 pb-4">
+      <h1 class="text-2xl font-extrabold uppercase tracking-tight">Rico Nur Rohman</h1>
+      <p class="text-sm font-semibold text-zinc-600">Curriculum Vitae</p>
+      <div class="flex flex-wrap gap-4 text-xs text-zinc-600 mt-2">
+        <span>Grobogan, 23 Mei 2007</span>
+        <span>•</span>
+        <span>Gubug, Kemiri</span>
+        <span>•</span>
+        <span>ricodeveloperz@gmail.com</span>
+      </div>
+    </div>
+    
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Pendidikan</h2>
+      <p class="text-xs text-zinc-700">SMA Yasiha Gubug — Jurusan Ilmu Pengetahuan Alam (IPA) Lulus Tahun 2025</p>
+    </div>
+    
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Keahlian</h2>
+      <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
+        <li>Inspeksi dan kontrol kualitas (Quality Control) lembaran triplek</li>
+        <li>Perbaikan dan penambalan cacat triplek</li>
+        <li>Penyelarasan tekstur dan warna permukaan kayu lapis</li>
+        <li>Pencatatan dan pelaporan teknis hasil pemeriksaan produksi</li>
+      </ul>
+    </div>
+    
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Pengalaman Kerja</h2>
+      <p class="text-xs font-bold text-zinc-900">PT Golden Way Forestindo (Mei 2025 - Februari 2026)</p>
+      <ul class="list-disc list-inside text-xs text-zinc-700 space-y-1 mt-1">
+        <li>Melakukan pemeriksaan dan perbaikan dasar pada Triplek.</li>
+        <li>Membuat pola mata pada bagian lembaran triplek yang berlubang atau berbeda warna. (Revisi)</li>
+        <li>Memberikan laporan teknis kepada atasan.</li>
+      </ul>
+    </div>
+  </div>
 </div>
-</div>
-​<div>
-<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Pendidikan</h2>
-<p class="text-xs text-zinc-700">SMA Yasiha Gubug — Jurusan Ilmu Pengetahuan Alam (IPA) Lulus Tahun 2025</p>
-</div>
-​<div>
-<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Keahlian</h2>
-<ul class="list-disc list-inside text-xs text-zinc-700 space-y-1">
-<li>Inspeksi dan kontrol kualitas (Quality Control) lembaran triplek</li>
-<li>Perbaikan dan penambalan cacat triplek</li>
-<li>Penyelarasan tekstur dan warna permukaan kayu lapis</li>
-<li>Pencatatan dan pelaporan teknis hasil pemeriksaan produksi</li>
-</ul>
-</div>
-​<div>
-<h2 class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Pengalaman Kerja</h2>
-<p class="text-xs font-bold text-zinc-900">PT Golden Way Forestindo (Mei 2025 - Februari 2026)</p>
-<ul class="list-disc list-inside text-xs text-zinc-700 space-y-1 mt-1">
-<li>Melakukan pemeriksaan dan perbaikan dasar pada Triplek.</li>
-<li>Membuat pola mata pada bagian lembaran triplek yang berlubang atau berbeda warna. (Revisi)</li>
-<li>Memberikan laporan teknis kepada atasan.</li>
-</ul>
-</div>
-</div>
-</div>
-​<!-- =================================================================
+
+<!-- =================================================================
 JAVASCRIPT LOGIC
 ================================================================= -->
 <script>
 // 1. KONFIGURASI PENGGUNA
 const USER_CONFIG = {
-gmailAddress: 'ricodeveloperz@gmail.com',
-whatsappNumber: '+62 851-9964-6063',
-whatsappUrl: 'https://wa.me/6285199646063',
-cvFilePath: 'CV-Rico-Nur-Rohman.pdf',
-githubUrl: 'https://github.com/Ricodeveloperz',
-instagramUrl: 'https://instagram.com/koko_krunchye'
+  gmailAddress: 'ricodeveloperz@gmail.com',
+  whatsappNumber: '+62 851-9964-6063',
+  whatsappUrl: 'https://wa.me/6285199646063',
+  cvFilePath: 'CV-Rico-Nur-Rohman.pdf',
+  githubUrl: 'https://github.com/Ricodeveloperz',
+  instagramUrl: 'https://instagram.com/koko_krunchye'
 };
-​let currentProfile = {
-fullName: 'Rico Nur Rohman',
-brandName: 'ㅡ Portofolio',
-roleTitle: 'Junior Web Developer & Quality Control',
-emailText: USER_CONFIG.gmailAddress,
-whatsappText: USER_CONFIG.whatsappNumber,
-locationText: 'Gubug, Kemiri, Grobogan'
+
+let currentProfile = {
+  fullName: 'Rico Nur Rohman',
+  brandName: '— Portofolio',
+  roleTitle: 'Junior Web Developer & Quality Control',
+  emailText: USER_CONFIG.gmailAddress,
+  whatsappText: USER_CONFIG.whatsappNumber,
+  locationText: 'Gubug, Kemiri, Grobogan'
 };
-​// 2. REALTIME WIB CLOCK & SESSION MONITORING ENGINE
+
+// 2. REALTIME WIB CLOCK & SESSION MONITORING ENGINE
 const sessionStartTime = Date.now();
-​function updateWIBClockAndSession() {
-const clockEl = document.getElementById('wib-clock-time');
-const now = new Date();
-​if (clockEl) {
-const formatter = new Intl.DateTimeFormat('en-GB', {
-timeZone: 'Asia/Jakarta',
-hour: '2-digit',
-minute: '2-digit',
-second: '2-digit',
-hour12: false
-});
-clockEl.textContent = formatter.format(now);
+
+function updateWIBClockAndSession() {
+  const clockEl = document.getElementById('wib-clock-time');
+  const now = new Date();
+  
+  if (clockEl) {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+    clockEl.textContent = formatter.format(now);
+  }
+  
+  const uptimeEl = document.getElementById('monitor-uptime');
+  if (uptimeEl) {
+    const elapsedSec = Math.floor((Date.now() - sessionStartTime) / 1000);
+    const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+    const secs = String(elapsedSec % 60).padStart(2, '0');
+    uptimeEl.textContent = `${mins}m ${secs}s`;
+  }
+  
+  const latencyEl = document.getElementById('monitor-latency');
+  if (latencyEl) {
+    const ping = Math.floor(Math.random() * 6) + 10;
+    latencyEl.textContent = `${ping} ms`;
+  }
 }
-​const uptimeEl = document.getElementById('monitor-uptime');
-if (uptimeEl) {
-const elapsedSec = Math.floor((Date.now() - sessionStartTime) / 1000);
-const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
-const secs = String(elapsedSec % 60).padStart(2, '0');
-uptimeEl.textContent = ${mins}m ${secs}s;
+
+function updateMonitorTelemetryLog(activeTab = 'beranda') {
+  const logEl = document.getElementById('monitor-log');
+  if (!logEl) return;
+  const isDark = document.documentElement.classList.contains('dark');
+  const modeLabel = isDark ? 'Dark' : 'Light';
+  const viewport = `${window.innerWidth}x${window.innerHeight}`;
+  logEl.textContent = `> [MONITOR] Tab: ${activeTab.toUpperCase()} • Viewport: ${viewport} • Tema: ${modeLabel} • WIB Active`;
 }
-​const latencyEl = document.getElementById('monitor-latency');
-if (latencyEl) {
-const ping = Math.floor(Math.random() * 6) + 10;
-latencyEl.textContent = ${ping} ms;
+
+function animateStatsCounters() {
+  document.querySelectorAll('[data-stat-target]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-stat-target'), 10);
+    const suffix = el.getAttribute('data-stat-suffix') || '';
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 24));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = `${current}${suffix}`;
+    }, 30);
+  });
 }
-}
-​function updateMonitorTelemetryLog(activeTab = 'beranda') {
-const logEl = document.getElementById('monitor-log');
-if (!logEl) return;
-const isDark = document.documentElement.classList.contains('dark');
-const modeLabel = isDark ? 'Dark' : 'Light';
-const viewport = ${window.innerWidth}x${window.innerHeight};
-logEl.textContent = > [MONITOR] Tab: ${activeTab.toUpperCase()} • Viewport: ${viewport} • Tema: ${modeLabel} • WIB Active;
-}
-​function animateStatsCounters() {
-document.querySelectorAll('[data-stat-target]').forEach(el => {
-const target = parseInt(el.getAttribute('data-stat-target'), 10);
-const suffix = el.getAttribute('data-stat-suffix') || '';
-let current = 0;
-const step = Math.max(1, Math.ceil(target / 24));
-const timer = setInterval(() => {
-current += step;
-if (current >= target) {
-current = target;
-clearInterval(timer);
-}
-el.textContent = ${current}${suffix};
-}, 30);
-});
-}
-​// 3. PRELOADER ENGINE
+
+// 3. PRELOADER ENGINE
 let loaderCompleted = false;
 let loaderInterval = null;
-​function updatePreloaderVisuals(progress) {
-const bar = document.getElementById('loader-bar');
-const percentText = document.getElementById('loader-percent');
-const statusText = document.getElementById('loader-status');
-const ring = document.getElementById('loader-ring-progress');
-const emblem = document.getElementById('loader-emblem');
-​if (bar) bar.style.width = ${progress}%;
-if (percentText) percentText.textContent = ${progress}%;
-​if (ring) {
-const circumference = 289.02;
-const offset = circumference - (progress / 100) * circumference;
-ring.style.strokeDashoffset = offset;
+
+function updatePreloaderVisuals(progress) {
+  const bar = document.getElementById('loader-bar');
+  const percentText = document.getElementById('loader-percent');
+  const statusText = document.getElementById('loader-status');
+  const ring = document.getElementById('loader-ring-progress');
+  const emblem = document.getElementById('loader-emblem');
+  
+  if (bar) bar.style.width = `${progress}%`;
+  if (percentText) percentText.textContent = `${progress}%`;
+  
+  if (ring) {
+    const circumference = 289.02;
+    const offset = circumference - (progress / 100) * circumference;
+    ring.style.strokeDashoffset = offset;
+  }
+  
+  if (statusText) {
+    if (progress < 28) {
+      statusText.textContent = '> Initializing workspace...';
+    } else if (progress < 62) {
+      statusText.textContent = '> Loading projects & telemetry...';
+    } else if (progress < 92) {
+      statusText.textContent = '> Preparing chibi companion...';
+    } else {
+      statusText.textContent = '> Ready. Welcome!';
+    }
+  }
+  
+  if (progress >= 100 && emblem) {
+    emblem.style.transform = 'scale(1.08)';
+  }
 }
-​if (statusText) {
-if (progress < 28) {
-statusText.textContent = '> Initializing workspace...';
-} else if (progress < 62) {
-statusText.textContent = '> Loading projects & telemetry...';
-} else if (progress < 92) {
-statusText.textContent = '> Preparing chibi companion...';
-} else {
-statusText.textContent = '> Ready. Welcome!';
+
+function finishPreloader() {
+  if (loaderCompleted) return;
+  loaderCompleted = true;
+  if (loaderInterval) clearInterval(loaderInterval);
+  
+  updatePreloaderVisuals(100);
+  
+  setTimeout(() => {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+      preloader.classList.add('preloader-exit');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+        animateStatsCounters();
+        showWalkerQuote('Halo! Klik Lihat CV Resmi untuk melihat dokumen ✨');
+      }, 800);
+    }
+  }, 260);
 }
+
+function runPreloader() {
+  let progress = 0;
+  loaderInterval = setInterval(() => {
+    const step = progress < 65 ? Math.floor(Math.random() * 8) + 5 : Math.floor(Math.random() * 6) + 3;
+    progress = Math.min(100, progress + step);
+    updatePreloaderVisuals(progress);
+    
+    if (progress >= 100) {
+      finishPreloader();
+    }
+  }, 55);
 }
-​if (progress >= 100 && emblem) {
-emblem.style.transform = 'scale(1.08)';
-}
-}
-​function finishPreloader() {
-if (loaderCompleted) return;
-loaderCompleted = true;
-if (loaderInterval) clearInterval(loaderInterval);
-​updatePreloaderVisuals(100);
-​setTimeout(() => {
-const preloader = document.getElementById('preloader');
-if (preloader) {
-preloader.classList.add('preloader-exit');
-setTimeout(() => {
-preloader.style.display = 'none';
-animateStatsCounters();
-showWalkerQuote('Halo! Klik Lihat CV Resmi untuk melihat dokumen ✨');
-}, 800);
-}
-}, 260);
-}
-​function runPreloader() {
-let progress = 0;
-loaderInterval = setInterval(() => {
-const step = progress < 65 ? Math.floor(Math.random() * 8) + 5 : Math.floor(Math.random() * 6) + 3;
-progress = Math.min(100, progress + step);
-updatePreloaderVisuals(progress);
-​if (progress >= 100) {
-finishPreloader();
-}
-}, 55);
-}
-​// 4. TAB NAVIGATION CONTROLLER
+
+// 4. TAB NAVIGATION CONTROLLER
 const tabQuotes = {
-beranda: 'Statistik & monitoring sistem aktif 📊',
-tentang: 'Rico siap belajar & berkembang cepat 🚀',
-keahlian: 'Keahlian QC Triplek & Web Dev 💻',
-proyek: 'Ini beberapa karya aplikasi Rico 📂',
-kontak: 'Yuk terhubung lewat Gmail atau WhatsApp! 💬'
+  beranda: 'Statistik & monitoring sistem aktif 📊',
+  tentang: 'Rico siap belajar & berkembang cepat 🚀',
+  keahlian: 'Keahlian QC Triplek & Web Dev 💻',
+  proyek: 'Ini beberapa karya aplikasi Rico 📂',
+  kontak: 'Yuk terhubung lewat Gmail atau WhatsApp! 💬'
 };
-​let currentActiveTab = 'beranda';
-​function switchTab(tabName) {
-currentActiveTab = tabName;
-document.querySelectorAll('.tab-panel').forEach(panel => {
-panel.classList.remove('active');
-});
-​const targetPanel = document.getElementById(tab-${tabName});
-if (targetPanel) {
-targetPanel.classList.add('active');
+
+let currentActiveTab = 'beranda';
+
+function switchTab(tabName) {
+  currentActiveTab = tabName;
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.remove('active');
+  });
+  
+  const targetPanel = document.getElementById(`tab-${tabName}`);
+  if (targetPanel) {
+    targetPanel.classList.add('active');
+  }
+  
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const isSelected = btn.getAttribute('data-tab') === tabName;
+    if (btn.closest('nav[aria-label="Navigasi Utama"]')) {
+      if (isSelected) {
+        btn.className = 'nav-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm';
+      } else {
+        btn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2';
+      }
+    } else {
+      if (isSelected) {
+        btn.className = 'nav-btn active flex-1 py-1.5 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-1 bg-zinc-900 text-white dark:bg-white dark:text-obsidian';
+      } else {
+        btn.className = 'nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1';
+      }
+    }
+  });
+  
+  updateMonitorTelemetryLog(tabName);
+  
+  if (tabQuotes[tabName]) {
+    showWalkerQuote(tabQuotes[tabName]);
+  }
 }
-​document.querySelectorAll('.nav-btn').forEach(btn => {
-const isSelected = btn.getAttribute('data-tab') === tabName;
-if (btn.closest('nav[aria-label="Navigasi Utama"]')) {
-if (isSelected) {
-btn.className = 'nav-btn active px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 bg-white dark:bg-graphite text-zinc-900 dark:text-white shadow-sm';
-} else {
-btn.className = 'nav-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-all flex items-center gap-2';
-}
-} else {
-if (isSelected) {
-btn.className = 'nav-btn active flex-1 py-1.5 rounded-xl text-[11px] font-semibold flex flex-col items-center gap-1 bg-zinc-900 text-white dark:bg-white dark:text-obsidian';
-} else {
-btn.className = 'nav-btn flex-1 py-1.5 rounded-xl text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 flex flex-col items-center gap-1';
-}
-}
-});
-​updateMonitorTelemetryLog(tabName);
-​if (tabQuotes[tabName]) {
-showWalkerQuote(tabQuotes[tabName]);
-}
-}
-​// 5. DARK / LIGHT THEME TOGGLE
+
+// 5. DARK / LIGHT THEME TOGGLE
 function toggleTheme() {
-const html = document.documentElement;
-const icon = document.getElementById('theme-icon');
-html.classList.toggle('dark');
-const isDark = html.classList.contains('dark');
-if (icon) {
-icon.className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+  const html = document.documentElement;
+  const icon = document.getElementById('theme-icon');
+  html.classList.toggle('dark');
+  const isDark = html.classList.contains('dark');
+  if (icon) {
+    icon.className = isDark ? 'fa-solid fa-sun text-xs' : 'fa-solid fa-moon text-xs';
+  }
+  updateMonitorTelemetryLog(currentActiveTab);
+  showWalkerQuote(isDark ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
 }
-updateMonitorTelemetryLog(currentActiveTab);
-showWalkerQuote(isDark ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
-}
-​// 6. TOAST NOTIFICATION HELPER
+
+// 6. TOAST NOTIFICATION HELPER
 let toastTimeout = null;
 function showToast(msg) {
-const toast = document.getElementById('toast');
-const msgEl = document.getElementById('toast-message');
-if (!toast || !msgEl) return;
-​msgEl.textContent = msg;
-toast.classList.remove('opacity-0', 'translate-y-2');
-clearTimeout(toastTimeout);
-toastTimeout = setTimeout(() => {
-toast.classList.add('opacity-0', 'translate-y-2');
-}, 2800);
+  const toast = document.getElementById('toast');
+  const msgEl = document.getElementById('toast-message');
+  if (!toast || !msgEl) return;
+  
+  msgEl.textContent = msg;
+  toast.classList.remove('opacity-0', 'translate-y-2');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.add('opacity-0', 'translate-y-2');
+  }, 2800);
 }
-​// 7. CHIBI COMPANION MOVEMENT & REALTIME FPS MONITOR
+
+// 7. CHIBI COMPANION MOVEMENT & REALTIME FPS MONITOR
 const walkerState = {
-x: 80,
-y: 0,
-vy: 0,
-dir: 1,
-autoWalk: true,
-isJumping: false,
-pauseTimer: 0
+  x: 80,
+  y: 0,
+  vy: 0,
+  dir: 1,
+  autoWalk: true,
+  isJumping: false,
+  pauseTimer: 0
 };
-​let quoteTimeout = null;
+
+let quoteTimeout = null;
 function showWalkerQuote(text) {
-const bubble = document.getElementById('chibi-bubble');
-if (!bubble) return;
-bubble.textContent = text;
-bubble.classList.remove('opacity-0', 'scale-95');
-bubble.classList.add('opacity-100', 'scale-100');
-​clearTimeout(quoteTimeout);
-quoteTimeout = setTimeout(() => {
-bubble.classList.remove('opacity-100', 'scale-100');
-bubble.classList.add('opacity-0', 'scale-95');
-}, 3000);
+  const bubble = document.getElementById('chibi-bubble');
+  if (!bubble) return;
+  bubble.textContent = text;
+  bubble.classList.remove('opacity-0', 'scale-95');
+  bubble.classList.add('opacity-100', 'scale-100');
+  
+  clearTimeout(quoteTimeout);
+  quoteTimeout = setTimeout(() => {
+    bubble.classList.remove('opacity-100', 'scale-100');
+    bubble.classList.add('opacity-0', 'scale-95');
+  }, 3000);
 }
-​function walkerJump() {
-if (!walkerState.isJumping) {
-walkerState.isJumping = true;
-walkerState.vy = 7.5;
+
+function walkerJump() {
+  if (!walkerState.isJumping) {
+    walkerState.isJumping = true;
+    walkerState.vy = 7.5;
+  }
 }
+
+function nudgeWalker(direction) {
+  walkerState.dir = direction;
+  walkerState.x += direction * 28;
+  const minX = 56;
+  const maxX = Math.max(120, window.innerWidth - 140);
+  walkerState.x = Math.max(minX, Math.min(maxX, walkerState.x));
+  walkerState.pauseTimer = 50;
 }
-​function nudgeWalker(direction) {
-walkerState.dir = direction;
-walkerState.x += direction * 28;
-const minX = 56;
-const maxX = Math.max(120, window.innerWidth - 140);
-walkerState.x = Math.max(minX, Math.min(maxX, walkerState.x));
-walkerState.pauseTimer = 50;
-}
-​const chibiQuotesList = [
-'Semangat ngoding hari ini! 💻',
-'Jangan lupa cek tab Proyek ya!',
-'Klik Lihat CV Resmi untuk cek CV asli 📄',
-'Siap berkontribusi di tim Anda! 🚀'
+
+const chibiQuotesList = [
+  'Semangat ngoding hari ini! 💻',
+  'Jangan lupa cek tab Proyek ya!',
+  'Klik Lihat CV Resmi untuk cek CV asli 📄',
+  'Siap berkontribusi di tim Anda! 🚀'
 ];
 let quoteIdx = 0;
-​function interactWithChibi() {
-walkerJump();
-showWalkerQuote(chibiQuotesList[quoteIdx % chibiQuotesList.length]);
-quoteIdx++;
+
+function interactWithChibi() {
+  walkerJump();
+  showWalkerQuote(chibiQuotesList[quoteIdx % chibiQuotesList.length]);
+  quoteIdx++;
 }
-​setInterval(() => {
-const svg = document.getElementById('chibi-svg');
-if (!svg) return;
-svg.classList.add('chibi-blink');
-setTimeout(() => svg.classList.remove('chibi-blink'), 130);
+
+setInterval(() => {
+  const svg = document.getElementById('chibi-svg');
+  if (!svg) return;
+  svg.classList.add('chibi-blink');
+  setTimeout(() => svg.classList.remove('chibi-blink'), 130);
 }, 3600);
-​window.addEventListener('keydown', (e) => {
-const cvModal = document.getElementById('cv-modal');
-if (e.key === 'Escape' && cvModal && !cvModal.classList.contains('hidden')) {
-closeCVModal();
-return;
-}
-if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-if (e.key === 'ArrowLeft') nudgeWalker(-1);
-if (e.key === 'ArrowRight') nudgeWalker(1);
-if (e.code === 'Space') {
-e.preventDefault();
-walkerJump();
-}
+
+window.addEventListener('keydown', (e) => {
+  const cvModal = document.getElementById('cv-modal');
+  if (e.key === 'Escape' && cvModal && !cvModal.classList.contains('hidden')) {
+    closeCVModal();
+    return;
+  }
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowLeft') nudgeWalker(-1);
+  if (e.key === 'ArrowRight') nudgeWalker(1);
+  if (e.code === 'Space') {
+    e.preventDefault();
+    walkerJump();
+  }
 });
-​window.addEventListener('resize', () => {
-updateMonitorTelemetryLog(currentActiveTab);
+
+window.addEventListener('resize', () => {
+  updateMonitorTelemetryLog(currentActiveTab);
 });
-​let fpsFrameCount = 0;
+
+let fpsFrameCount = 0;
 let fpsLastTime = performance.now();
-​function animateWalker(now = performance.now()) {
-fpsFrameCount++;
-if (now - fpsLastTime >= 600) {
-const fps = Math.min(60, Math.round((fpsFrameCount * 1000) / (now - fpsLastTime)));
-const fpsEl = document.getElementById('monitor-fps');
-const fpsBarEl = document.getElementById('monitor-fps-bar');
-const fpsLabelEl = document.getElementById('monitor-fps-label');
-​if (fpsEl) fpsEl.textContent = fps;
-if (fpsBarEl) fpsBarEl.style.width = ${Math.min(100, Math.round((fps / 60) * 100))}%;
-if (fpsLabelEl) fpsLabelEl.textContent = fps >= 50 ? 'Optimal' : 'Stabil';
-​fpsFrameCount = 0;
-fpsLastTime = now;
+
+function animateWalker(now = performance.now()) {
+  fpsFrameCount++;
+  if (now - fpsLastTime >= 600) {
+    const fps = Math.min(60, Math.round((fpsFrameCount * 1000) / (now - fpsLastTime)));
+    const fpsEl = document.getElementById('monitor-fps');
+    const fpsBarEl = document.getElementById('monitor-fps-bar');
+    const fpsLabelEl = document.getElementById('monitor-fps-label');
+    
+    if (fpsEl) fpsEl.textContent = fps;
+    if (fpsBarEl) fpsBarEl.style.width = `${Math.min(100, Math.round((fps / 60) * 100))}%`;
+    if (fpsLabelEl) fpsLabelEl.textContent = fps >= 50 ? 'Optimal' : 'Stabil';
+    
+    fpsFrameCount = 0;
+    fpsLastTime = now;
+  }
+  
+  const walkerEl = document.getElementById('chibi-walker');
+  const flipEl = document.getElementById('chibi-flip');
+  const svgEl = document.getElementById('chibi-svg');
+  
+  if (walkerEl && flipEl && svgEl) {
+    const minX = 56;
+    const maxX = Math.max(120, window.innerWidth - 140);
+    
+    if (walkerState.autoWalk && walkerState.pauseTimer <= 0) {
+      walkerState.x += walkerState.dir * 0.85;
+      if (walkerState.x >= maxX) {
+        walkerState.x = maxX;
+        walkerState.dir = -1;
+        walkerState.pauseTimer = 70;
+      } else if (walkerState.x <= minX) {
+        walkerState.x = minX;
+        walkerState.dir = 1;
+        walkerState.pauseTimer = 70;
+      }
+      svgEl.classList.add('chibi-walking', 'chibi-body-walk');
+      svgEl.classList.remove('chibi-body-idle');
+    } else {
+      if (walkerState.pauseTimer > 0) walkerState.pauseTimer--;
+      svgEl.classList.remove('chibi-walking', 'chibi-body-walk');
+      svgEl.classList.add('chibi-body-idle');
+    }
+    
+    if (walkerState.isJumping) {
+      walkerState.y += walkerState.vy;
+      walkerState.vy -= 0.45;
+      if (walkerState.y <= 0) {
+        walkerState.y = 0;
+        walkerState.vy = 0;
+        walkerState.isJumping = false;
+      }
+    }
+    
+    walkerEl.style.left = `${walkerState.x}px`;
+    walkerEl.style.bottom = `${4 + walkerState.y}px`;
+    flipEl.style.transform = `scaleX(${walkerState.dir})`;
+  }
+  
+  requestAnimationFrame(animateWalker);
 }
-​const walkerEl = document.getElementById('chibi-walker');
-const flipEl = document.getElementById('chibi-flip');
-const svgEl = document.getElementById('chibi-svg');
-​if (walkerEl && flipEl && svgEl) {
-const minX = 56;
-const maxX = Math.max(120, window.innerWidth - 140);
-​if (walkerState.autoWalk && walkerState.pauseTimer <= 0) {
-walkerState.x += walkerState.dir * 0.85;
-if (walkerState.x >= maxX) {
-walkerState.x = maxX;
-walkerState.dir = -1;
-walkerState.pauseTimer = 70;
-} else if (walkerState.x <= minX) {
-walkerState.x = minX;
-walkerState.dir = 1;
-walkerState.pauseTimer = 70;
+
+function applyProfileData() {
+  document.querySelectorAll('[data-bind]').forEach(el => {
+    const key = el.getAttribute('data-bind');
+    if (currentProfile[key]) {
+      el.textContent = currentProfile[key];
+    }
+  });
 }
-svgEl.classList.add('chibi-walking', 'chibi-body-walk');
-svgEl.classList.remove('chibi-body-idle');
-} else {
-if (walkerState.pauseTimer > 0) walkerState.pauseTimer--;
-svgEl.classList.remove('chibi-walking', 'chibi-body-walk');
-svgEl.classList.add('chibi-body-idle');
+
+function openGmailCompose(subject = 'Peluang Kerja / Wawancara - Portofolio Rico Nur Rohman', body = 'Halo Rico,\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,') {
+  const targetEmail = currentProfile.emailText || USER_CONFIG.gmailAddress;
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  showToast(`Membuka Gmail ke ${targetEmail}...`);
 }
-​if (walkerState.isJumping) {
-walkerState.y += walkerState.vy;
-walkerState.vy -= 0.45;
-if (walkerState.y <= 0) {
-walkerState.y = 0;
-walkerState.vy = 0;
-walkerState.isJumping = false;
+
+function copyEmail(e) {
+  if (e) e.preventDefault();
+  const email = currentProfile.emailText || USER_CONFIG.gmailAddress;
+  navigator.clipboard.writeText(email).then(() => {
+    showToast(`Email "${email}" disalin!`);
+  });
 }
+
+function copyWhatsApp(e) {
+  if (e) e.preventDefault();
+  const waNumber = currentProfile.whatsappText || USER_CONFIG.whatsappNumber;
+  navigator.clipboard.writeText(waNumber).then(() => {
+    showToast(`Nomor WhatsApp "${waNumber}" disalin!`);
+  });
 }
-​walkerEl.style.left = ${walkerState.x}px;
-walkerEl.style.bottom = ${4 + walkerState.y}px;
-flipEl.style.transform = scaleX(${walkerState.dir});
+
+function handleContactSubmit(e) {
+  e.preventDefault();
+  const senderName = document.getElementById('contact-sender-name').value.trim();
+  const subject = document.getElementById('contact-subject').value.trim();
+  const message = document.getElementById('contact-message').value.trim();
+  
+  const fullBody = `Halo ${currentProfile.fullName},\n\nPerkenalkan saya ${senderName}.\n\n${message}\n\nTerima kasih.`;
+  openGmailCompose(subject, fullBody);
+  e.target.reset();
+  walkerJump();
 }
-​requestAnimationFrame(animateWalker);
-}
-​function applyProfileData() {
-document.querySelectorAll('[data-bind]').forEach(el => {
-const key = el.getAttribute('data-bind');
-if (currentProfile[key]) {
-el.textContent = currentProfile[key];
-}
-});
-}
-​function openGmailCompose(subject = 'Peluang Kerja / Wawancara - Portofolio Rico Nur Rohman', body = 'Halo Rico,\n\nSaya telah melihat portofolio Anda dan tertarik untuk berdiskusi lebih lanjut.\n\nSalam,') {
-const targetEmail = currentProfile.emailText || USER_CONFIG.gmailAddress;
-const gmailUrl = https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)};
-window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-showToast(Membuka Gmail ke ${targetEmail}...);
-}
-​function copyEmail(e) {
-if (e) e.preventDefault();
-const email = currentProfile.emailText || USER_CONFIG.gmailAddress;
-navigator.clipboard.writeText(email).then(() => {
-showToast(Email "${email}" disalin!);
-});
-}
-​function copyWhatsApp(e) {
-if (e) e.preventDefault();
-const waNumber = currentProfile.whatsappText || USER_CONFIG.whatsappNumber;
-navigator.clipboard.writeText(waNumber).then(() => {
-showToast(Nomor WhatsApp "${waNumber}" disalin!);
-});
-}
-​function handleContactSubmit(e) {
-e.preventDefault();
-const senderName = document.getElementById('contact-sender-name').value.trim();
-const subject = document.getElementById('contact-subject').value.trim();
-const message = document.getElementById('contact-message').value.trim();
-​const fullBody = Halo ${currentProfile.fullName},\n\nPerkenalkan saya ${senderName}.\n\n${message}\n\nTerima kasih.;
-openGmailCompose(subject, fullBody);
-e.target.reset();
-walkerJump();
-}
-​// 8. POP-UP CV MODAL (SESUAI DOKUMEN CV ASLI)
+
+// 8. POP-UP CV MODAL (SESUAI DOKUMEN CV ASLI)
 async function openCVModal() {
-const modal = document.getElementById('cv-modal');
-const frameWrapper = document.getElementById('cv-pdf-frame-wrapper');
-const iframe = document.getElementById('cv-pdf-iframe');
-const sheetPreview = document.getElementById('cv-sheet-preview');
-​if (!modal) return;
-​modal.classList.remove('hidden');
-document.body.style.overflow = 'hidden';
-walkerJump();
-showWalkerQuote('Membuka Curriculum Vitae Resmi 📄');
-​const customCv = USER_CONFIG.cvFilePath;
-if (customCv && window.location.protocol !== 'file:') {
-try {
-const response = await fetch(customCv, { method: 'HEAD' });
-if (response.ok && iframe && frameWrapper && sheetPreview) {
-iframe.src = ${customCv}#toolbar=0;
-frameWrapper.classList.remove('hidden');
-sheetPreview.classList.add('hidden');
-return;
+  const modal = document.getElementById('cv-modal');
+  const frameWrapper = document.getElementById('cv-pdf-frame-wrapper');
+  const iframe = document.getElementById('cv-pdf-iframe');
+  const sheetPreview = document.getElementById('cv-sheet-preview');
+  
+  if (!modal) return;
+  
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  walkerJump();
+  showWalkerQuote('Membuka Curriculum Vitae Resmi 📄');
+  
+  const customCv = USER_CONFIG.cvFilePath;
+  if (customCv && window.location.protocol !== 'file:') {
+    try {
+      const response = await fetch(customCv, { method: 'HEAD' });
+      if (response.ok && iframe && frameWrapper && sheetPreview) {
+        iframe.src = `${customCv}#toolbar=0`;
+        frameWrapper.classList.remove('hidden');
+        sheetPreview.classList.add('hidden');
+        return;
+      }
+    } catch (err) {
+      // Fallback ke lembar CV interaktif
+    }
+  }
+  
+  if (frameWrapper && sheetPreview) {
+    frameWrapper.classList.add('hidden');
+    sheetPreview.classList.remove('hidden');
+  }
 }
-} catch (err) {
-// Fallback ke lembar CV interaktif
+
+function closeCVModal() {
+  const modal = document.getElementById('cv-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  document.body.style.overflow = '';
 }
+
+function handleCVModalBackdrop(e) {
+  if (e.target && e.target.id === 'cv-modal') {
+    closeCVModal();
+  }
 }
-​if (frameWrapper && sheetPreview) {
-frameWrapper.classList.add('hidden');
-sheetPreview.classList.remove('hidden');
+
+function triggerDirectFileDownload(fileUrl, downloadName) {
+  const link = document.createElement('a');
+  link.href = fileUrl;
+  link.download = downloadName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  showToast(`Mengunduh "${downloadName}"...`);
+  walkerJump();
 }
+
+function generateFallbackPDF(fileName) {
+  const wrapper = document.getElementById('cv-export-container');
+  const element = document.getElementById('cv-document');
+  
+  showToast('Menyiapkan file CV PDF...');
+  
+  if (typeof html2pdf !== 'undefined') {
+    wrapper.classList.remove('hidden');
+    const opt = {
+      margin: [12, 12, 12, 12],
+      filename: fileName,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    
+    html2pdf()
+      .set(opt)
+      .from(element)
+      .save()
+      .then(() => {
+        wrapper.classList.add('hidden');
+        showToast(`CV "${fileName}" berhasil diunduh!`);
+      })
+      .catch(() => {
+        wrapper.classList.add('hidden');
+        window.print();
+      });
+  } else {
+    window.print();
+  }
 }
-​function closeCVModal() {
-const modal = document.getElementById('cv-modal');
-if (!modal) return;
-modal.classList.add('hidden');
-document.body.style.overflow = '';
+
+async function downloadCV() {
+  const fallbackName = 'CV-Rico-Nur-Rohman.pdf';
+  const customCv = USER_CONFIG.cvFilePath;
+  
+  if (customCv) {
+    if (window.location.protocol === 'file:') {
+      triggerDirectFileDownload(customCv, fallbackName);
+      return;
+    }
+    try {
+      const response = await fetch(customCv, { method: 'HEAD' });
+      if (response.ok) {
+        triggerDirectFileDownload(customCv, fallbackName);
+        return;
+      }
+    } catch (err) {}
+  }
+  
+  generateFallbackPDF(fallbackName);
 }
-​function handleCVModalBackdrop(e) {
-if (e.target && e.target.id === 'cv-modal') {
-closeCVModal();
-}
-}
-​function triggerDirectFileDownload(fileUrl, downloadName) {
-const link = document.createElement('a');
-link.href = fileUrl;
-link.download = downloadName;
-document.body.appendChild(link);
-link.click();
-document.body.removeChild(link);
-showToast(Mengunduh "${downloadName}"...);
-walkerJump();
-}
-​function generateFallbackPDF(fileName) {
-const wrapper = document.getElementById('cv-export-container');
-const element = document.getElementById('cv-document');
-​showToast('Menyiapkan file CV PDF...');
-​if (typeof html2pdf !== 'undefined') {
-wrapper.classList.remove('hidden');
-const opt = {
-margin: [12, 12, 12, 12],
-filename: fileName,
-image: { type: 'jpeg', quality: 0.98 },
-html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-};
-​html2pdf()
-.set(opt)
-.from(element)
-.save()
-.then(() => {
-wrapper.classList.add('hidden');
-showToast(CV "${fileName}" berhasil diunduh!);
-})
-.catch(() => {
-wrapper.classList.add('hidden');
-window.print();
-});
-} else {
-window.print();
-}
-}
-​async function downloadCV() {
-const fallbackName = CV-Rico-Nur-Rohman.pdf;
-const customCv = USER_CONFIG.cvFilePath;
-​if (customCv) {
-if (window.location.protocol === 'file:') {
-triggerDirectFileDownload(customCv, fallbackName);
-return;
-}
-try {
-const response = await fetch(customCv, { method: 'HEAD' });
-if (response.ok) {
-triggerDirectFileDownload(customCv, fallbackName);
-return;
-}
-} catch (err) {}
-}
-​generateFallbackPDF(fallbackName);
-}
-​// INISIALISASI SAAT HALAMAN DIMUAT
+
+// INISIALISASI SAAT HALAMAN DIMUAT
 window.onload = function () {
-const gh = document.getElementById('link-github');
-const ig = document.getElementById('link-instagram');
-const waHome = document.getElementById('link-whatsapp-home');
-const waContact = document.getElementById('contact-wa-link');
-​if (gh && USER_CONFIG.githubUrl) gh.href = USER_CONFIG.githubUrl;
-if (ig && USER_CONFIG.instagramUrl) ig.href = USER_CONFIG.instagramUrl;
-if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
-if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
-​updateWIBClockAndSession();
-setInterval(updateWIBClockAndSession, 1000);
-updateMonitorTelemetryLog('beranda');
-​applyProfileData();
-runPreloader();
-requestAnimationFrame(animateWalker);
+  const gh = document.getElementById('link-github');
+  const ig = document.getElementById('link-instagram');
+  const waHome = document.getElementById('link-whatsapp-home');
+  const waContact = document.getElementById('contact-wa-link');
+  
+  if (gh && USER_CONFIG.githubUrl) gh.href = USER_CONFIG.githubUrl;
+  if (ig && USER_CONFIG.instagramUrl) ig.href = USER_CONFIG.instagramUrl;
+  if (waHome && USER_CONFIG.whatsappUrl) waHome.href = USER_CONFIG.whatsappUrl;
+  if (waContact && USER_CONFIG.whatsappUrl) waContact.href = USER_CONFIG.whatsappUrl;
+  
+  updateWIBClockAndSession();
+  setInterval(updateWIBClockAndSession, 1000);
+  updateMonitorTelemetryLog('beranda');
+  
+  applyProfileData();
+  runPreloader();
+  requestAnimationFrame(animateWalker);
 };
 </script>
 </body>
-</html>
+  </html>
